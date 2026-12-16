@@ -100,6 +100,7 @@ reasoning and `evals/RESULTS.md` for measurements.
 
 [Latest release and checksums](https://github.com/hamzaciftci/coding-orchestra/releases/latest) · [All releases](https://github.com/hamzaciftci/coding-orchestra/releases) · [Upgrade from v1](docs/usage.md#upgrading-from-v1)
 
+[2.2.0]: https://github.com/hamzaciftci/coding-orchestra/releases/tag/v2.2.0
 [2.1.0]: https://github.com/hamzaciftci/coding-orchestra/releases/tag/v2.1.0
 [2.0.1]: https://github.com/hamzaciftci/coding-orchestra/releases/tag/v2.0.1
 [2.0.0]: https://github.com/hamzaciftci/coding-orchestra/releases/tag/v2.0.0
