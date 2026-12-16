@@ -24,7 +24,7 @@ Proje seviyesindeki iki kontrol tek bir merceğe ait değildir: bir özellik env
 
 **4. Dikey dilimler halinde teslim et.** Onaylanan maddeleri en ağır olandan başlayarak ele al. Bir sonrakine başlamadan önce bir şeyi tamamen bitir (şema, API, UI, test) ve her dilimden sonra projeyi build alır ve kontrollerinden geçer halde bırak. Her dilimden sonra neyin değiştiğini, nasıl doğrulandığını ve sırada ne olduğunu kısaca raporla. Bu, kullanıcının herhangi bir noktada çalışan bir projeyle durabilmesini sağlar.
 
-**5. Yayın kararı.** `deployment-readiness` skill'indeki release checklist'i çalıştır, ardından son raporu ver: hazır, koşullu hazır ya da hazır değil; ne yapıldığı, ne kaldığı ve nasıl rollback yapılacağıyla birlikte.
+**5. Yayın kararı.** `deployment-readiness` kuruluysa tam kontrol listesini kullan. Kurulu değilse [references/templates.md](references/templates.md) içindeki asgari yayın kontrol listesini kullan. Her iki durumda da oradaki karar kurallarını uygula. Nelerin yapıldığını, nelerin kaldığını ve nasıl geri dönüleceğini raporla.
 
 ## Hedefler çatıştığında öncelikler
 

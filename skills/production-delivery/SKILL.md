@@ -24,7 +24,7 @@ Two project-level checks belong to no single lens: a feature inventory (what exi
 
 **4. Deliver in vertical slices.** Take the approved items most severe first. Finish one thing completely (schema, API, UI, test) before starting the next, and leave the project building and passing its checks after every slice. After each slice, report briefly what changed, how it was verified and what is next. This keeps the user able to stop at any point with a working project.
 
-**5. Release verdict.** Run the release checklist from the `deployment-readiness` skill, then give the final report: ready, ready with conditions, or not ready, with what was done, what remains and how to roll back.
+**5. Release verdict.** Use the full checklist from `deployment-readiness` when installed. Otherwise use the minimum release checklist in [references/templates.md](references/templates.md). Apply the verdict rules there in either case. Report what was done, what remains and how to roll back.
 
 ## Priorities when goals conflict
 

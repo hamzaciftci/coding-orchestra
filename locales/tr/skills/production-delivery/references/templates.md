@@ -7,6 +7,8 @@ Projeye uyan kısımları kullan. Boş bir tablo hiçbir şey katmaz; içeriği 
 - Öncelik ölçeği
 - Denetim raporu ve yol haritası
 - Dilim güncellemesi
+- Asgari yayın kontrol listesi
+- Karar kuralları
 - Son rapor
 
 ## Öncelik ölçeği
@@ -68,6 +70,24 @@ Başlangıç kontrolleri: install <ok/fail>, typecheck <…>, lint <…>, testle
 - **Sırada:** <sonraki dilim>
 ```
 
+## Asgari yayın kontrol listesi
+
+`deployment-readiness` kurulu değilse bu listeyi kullan. Her kontrol için **Geçti** ise kanıtı, **Kaldı** ise engeli, **Teyit et** ise kimin nasıl doğrulayacağını, **N/A** ise kapsam dışı olma gerekçesini yaz.
+
+1. Projenin zorunlu kontrollerini ve production build'ini hataları gizlemeden çalıştır.
+2. Gerekli yapılandırma değişkenlerini adlarıyla, çalışma ortamının uyumunu, veritabanı bağlantılarını ve zamanlanmış işleri kontrol et. Göremediğin platform ayarlarını **Teyit et** olarak işaretle.
+3. Açık Kritik veya Yüksek güvenlik bulgularını ve veri risklerini gözden geçir. Migration sırasını, veri silen veya yeniden yazan değişiklikler için yedeğin varlığını ve önceki sürümün yeni şemayla çalışıp çalışmadığını kontrol et.
+4. Nasıl geri dönüleceğini, bu işlemin neleri geri alamayacağını ve yayın sonrasında hataların nereden izleneceğini belirle.
+5. Kontrol etme yetkin olan bir önizleme veya canlı ortamda beklenen sayfayı ya da sağlık kontrolü yanıtını ve kritik kullanıcı akışlarını doğrula. Ortamı ve sonuçları kaydet. Böyle bir ortam yoksa bu kontrolleri **Teyit et** olarak işaretle. Sırf listeyi tamamlamak için yayına çıkma.
+
+## Karar kuralları
+
+Her iki kontrol listesinde de aşağıdaki kurallardan ilk eşleşeni uygula.
+
+- **Hazır değil** — Zorunlu bir kontrol başarısız olduysa, yayın engeli varsa veya bilinen bir risk nedeniyle güvenle geri dönülemiyorsa ve kurtarma planı yoksa. Yol haritasındaki açık Engelleyici ve Kritik maddeler ile Yüksek ve Kritik güvenlik bulguları yayını engeller.
+- **Koşullu hazır** — Test edilmemiş kritik akış veya bekleyen smoke testi dahil herhangi bir zorunlu kanıt eksikse. Yayın öncesinde her koşulu, sorumlusunu ve doğrulama adımını listele.
+- **Hazır** — Tüm geçerli kontrollerin başarıyla tamamlandığı kanıtlandıysa ve yayını engelleyen bir sorun kalmadıysa.
+
 ## Son rapor
 
 ```markdown
@@ -100,7 +120,7 @@ Başlangıç kontrolleri: install <ok/fail>, typecheck <…>, lint <…>, testle
 <Rotate işlemleri, dashboard kontrolleri, onaylar.>
 
 ## Release checklist ve smoke sonucu
-<deployment-readiness skill'inden.>
+<Tam veya asgari kontrol listesi, kanıtlar, bekleyen teyitler ve ortama göre smoke testi sonucu.>
 
 ## Rollback
 <Nasıl yapılır ve neyi geri almaz.>
