@@ -3,6 +3,17 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.0.1] — 2026-12-16
+
+### Fixed
+- Stage each skill before replacing it. Check published file hashes to protect local edits and unrelated skills. Reject ambiguous installer targets and conflicting language flags.
+- Let smoke checks finish naturally on Windows, including multiple requests in one process.
+- Reject incomplete or malformed selection answers and flag inconsistent historical audit counts.
+- Provide a release checklist when production-delivery runs on its own in English or Turkish.
+
+### Added
+- Run offline tests on Linux, Windows and macOS. Check the complete skill inventory and marketplace versions.
+
 ## [2.0.0] — 2026-10-05
 
 A redesign for current models and for the Agent Skills standard. See the README for the

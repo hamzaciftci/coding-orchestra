@@ -4,7 +4,7 @@ description: Bir web projesi üzerinde uçtan uca canlıya hazırlık çalışma
 license: MIT
 compatibility: Tek başına çalışır. Diğer Coding Orchestra skill'leri (security-audit, backend-engineering, database-api-design, frontend-engineering, testing-qa, deployment-readiness) kuruluysa daha derine iner.
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   source: coding-orchestra
 ---
 

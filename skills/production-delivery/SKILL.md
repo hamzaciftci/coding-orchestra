@@ -4,7 +4,7 @@ description: Runs an end-to-end production-readiness engagement on a web project
 license: MIT
 compatibility: Works on its own. Goes deeper when the other Coding Orchestra skills (security-audit, backend-engineering, database-api-design, frontend-engineering, testing-qa, deployment-readiness) are installed.
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   source: coding-orchestra
 ---
 
