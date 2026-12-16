@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partial refund request</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f3f6f5; color: #142c28; font: 1rem/1.5 system-ui, sans-serif }
+  main { margin: 10vh auto; width: min(30rem, 94%); border: 1px solid #ccd8d4; padding: clamp(1rem,5vw,2rem); background: white; border-radius: .8rem }
+  h1 { font-size: 1.5rem; margin: 0 }
+  label { display: block; font-weight: 600 }
+  input, button { display: block; width: 100%; min-height: 48px; margin: .5rem 0 1.2rem; font: inherit; padding: .6rem; border: 1px solid #506965; border-radius: .4rem }
+  button { color: white; background: #125846; font-weight: 600 }
+  button[aria-disabled=true] { background: #435550 }
+  :focus-visible { outline: 3px solid #0059ce; outline-offset: 3px }
+  [role=status] { min-height: 3rem }
+  [data-state=error] [role=status] { color: #912f1c }
+</style>
+<main>
+  <h1>Request a partial refund</h1>
+  <p>Demo order 1042 · One notebook · $12 of $36</p>
+  <p>Local simulation. The first request fails. Retry without losing your reason.</p>
+  <form data-state="empty">
+    <label for="reason">Reason for refund</label>
+    <input id="reason" name="reason" required maxlength="100" autocomplete="off">
+    <button type="submit">Request $12 refund</button>
+    <p id="feedback" role="status" tabindex="-1">No request yet. Tell us what happened to the notebook.</p>
+  </form>
+</main>
+<script>
+  const form = document.querySelector("form");
+  const button = form.querySelector("button");
+  const feedback = document.querySelector("#feedback");
+  const reason = document.querySelector("#reason");
+  let attempts = 0;
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (form.dataset.state === "loading" || form.dataset.state === "success") return;
+    form.dataset.state = "loading";
+    reason.readOnly = true;
+    button.setAttribute("aria-disabled", "true");
+    button.textContent = "Sending…";
+    feedback.textContent = "Sending your refund request…";
+    // The offline test controls completion to avoid a timer race.
+    if (window.waitForDemo) await window.waitForDemo();
+    else await new Promise(done => setTimeout(done, 800));
+    if (++attempts === 1) {
+      form.dataset.state = "error";
+      reason.readOnly = false;
+      button.removeAttribute("aria-disabled");
+      button.textContent = "Retry refund request";
+      feedback.textContent = "We could not send your request. Check your reason and retry.";
+      reason.focus();
+    } else {
+      form.dataset.state = "success";
+      button.textContent = "Request received";
+      feedback.textContent = "Refund request received. No payment has been processed.";
+      feedback.focus();
+    }
+  });
+</script>
+</html>

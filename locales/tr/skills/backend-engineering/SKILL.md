@@ -4,7 +4,7 @@ description: Next.js ve Node serverless uygulamalarında sunucu tarafı kodu pro
 license: MIT
 compatibility: Next.js (App Router) ve serverless ortamlarda çalışan Node ile, Prisma veya Supabase üzerinden PostgreSQL için yazılmıştır. Sorular her backend için geçerlidir.
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
   source: coding-orchestra
 ---
 
@@ -30,6 +30,7 @@ Serverless ve App Router, Express tarzı sunucularla eğitilmiş bir modelin var
 
 - Handler ve action yazarken ya da incelerken [references/request-handling.md](references/request-handling.md) dosyasını oku: auth, yetkilendirme, validation, hatalar, yanıt biçimi, pagination.
 - İş webhook, cron, kuyruk, ödeme, transaction, rate limit, cache ya da runtime yapılandırması içeriyorsa [references/async-and-runtime.md](references/async-and-runtime.md) dosyasını oku.
+- Kısmi iadelerde veya eşzamanlı sipariş güncellemelerinde [iade işlemi örneğiyle](references/refund-events.md) tekrarları ayıklayacak anahtarı, sıralama kuralını ve kesintiden sonra nereden devam edileceğini belirle.
 
 ## Dur ve önce sor
 

@@ -4,7 +4,7 @@ description: Bir web projesinin yayına hazır olup olmadığını kontrol eder 
 license: MIT
 compatibility: Yardımcı script'ler Node.js 18+ gerektirir. Platform notları Vercel üzerinde PostgreSQL (Supabase, Prisma) kullanan Next.js için yazılmıştır; yöntem diğer serverless ortamlar için de geçerlidir.
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
   source: coding-orchestra
 ---
 
@@ -30,13 +30,19 @@ Teslim edilen şey, kullanıcının güvenebileceği bir go / no-go kararı, bu 
    Script, kodun okuduğu ama örnek dosyanın belgelemediği değişkenleri, secret'a benzeyen public prefix'li adları, git tarafından takip edilen env dosyalarını ve başlangıçta validation olup olmadığını raporlar.
 3. **Production uyumunu kontrol et.** [references/production-pitfalls.md](references/production-pitfalls.md) dosyasını oku ve her hata modunu kodda ara. Bunlar yerel geliştirmede geçip platformda bozulan şeylerdir: runtime uyumsuzlukları, bağlantıların tükenmesi, bellekteki state, cron path'leri, cache varsayılanları, migration komutları.
 4. [references/release-checklist.md](references/release-checklist.md) dosyasını **baştan sona işle**. Her madde bir durum ve o durumun kanıtını alır.
-5. **Bir deploy var olduktan sonra** (preview ya da production) onu doğrula:
+5. **Bir deploy var olduktan sonra** (preview ya da production) [scripts/smoke.mjs](scripts/smoke.mjs) ile doğrula.
 
    ```
    node scripts/smoke.mjs https://<deployment-url> / /login /api/health
    ```
 
-   Yalnızca GET istekleri atar. Status'ü, süreyi ve hangi güvenlik header'larının mevcut olduğunu raporlar. Ardından kritik kullanıcı akışını elle ya da projenin end-to-end testleriyle dene.
+   Giriş sayfasının 200 dönebildiği bir API için `node scripts/smoke.mjs https://<deployment-url> --config checks.json` komutunu aşağıdaki gibi bir dosyayla çalıştır.
+
+   ```json
+   {"checks":[{"path":"/api/health","status":200,"contentType":"application/json","required":["version"],"json":{"ok":true,"db.status":"up"}}]}
+   ```
+
+   Yalnızca `path` zorunlu. Varsayılan beklenti herhangi bir 2xx yanıtıdır. Medya türü parametreleri yok sayılır. Noktalı alan yolları `required` içinde varlığı, `json` içinde tam skaler değer eşleşmesini denetler. JSON okuma sınırı 1 MiB, raporda yanıt gövdesi yoktur. Yalnızca herkese açık yollar ve hassas olmayan beklentiler kullan. Aynı origin'e GET gönderilir, yönlendirmeler izlenmez. Çıkış kodu 0 başarı, 1 başarısız kontrol, 2 geçersiz plan anlamına gelir. Kritik kullanıcı akışını ayrıca doğrula.
 
 ## Kararı verme
 

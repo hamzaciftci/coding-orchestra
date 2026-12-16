@@ -93,6 +93,24 @@ node skills/deployment-readiness/scripts/env-inventory.mjs path/to/project
 node skills/deployment-readiness/scripts/smoke.mjs https://staging.example.com / /login /api/health
 ```
 
+### Review a change before release
+
+Ask for a review of one branch or compare two commits locally. The [change review helper](skills/production-delivery/SKILL.md) maps likely clients, dependencies, tests and relevant specialists. It prints Markdown by default. Use `--json` for a handoff, then `--previous report.json` to flag changed evidence. Static matches need review, especially for generated routes and remote consumers.
+
+```bash
+node skills/production-delivery/scripts/delivery.mjs . --base v2.0.0 --head v2.0.1
+```
+
+Try the partial refund example offline from this repository. The first comparison **should exit 1**. The previous client cannot read `partially_refunded`, and its request does not include the new required currency. The second comparison **should exit 0**. It keeps the old status values and adds an optional amount. Upgrade readers before sending a new status.
+
+```bash
+node skills/database-api-design/scripts/compare-contracts.mjs evals/fixtures/order-contract/old.json evals/fixtures/order-contract/next.json
+node skills/database-api-design/scripts/compare-contracts.mjs evals/fixtures/order-contract/old.json evals/fixtures/order-contract/compatible.json
+node --test evals/tests/orders.test.mjs
+```
+
+The tests simulate duplicate, delayed and interrupted events locally. They never send a payment. With Playwright and Chromium already installed, run `node evals/fixtures/order-ui/check.mjs` to check four form states at 360 and 1440 pixels. Before release, [verify the health response](skills/deployment-readiness/SKILL.md) against the expected content type and fields on an authorized environment. A passing example alone cannot clear a live release.
+
 ---
 
 ## Built to the Anthropic and OpenAI guidance

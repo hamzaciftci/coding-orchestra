@@ -1,10 +1,10 @@
 ---
 name: production-delivery
-description: Runs an end-to-end production-readiness engagement on a web project, with an audit across security, backend, data, frontend, tests and deployment, a prioritized roadmap, fixes delivered in verified vertical slices and a final go / no-go report. Use when the user wants a whole project finished, taken over, audited end to end or made production-ready, as opposed to one specific change.
+description: Coordinates a production-readiness audit, prioritized roadmap, verified fixes and release decision across a web project. Use when the user wants a whole project finished or reviewed, a cross-layer impact review of a Git diff, or a previous audit resumed with evidence checked for changes.
 license: MIT
-compatibility: Works on its own. Goes deeper when the other Coding Orchestra skills (security-audit, backend-engineering, database-api-design, frontend-engineering, testing-qa, deployment-readiness) are installed.
+compatibility: Works on its own or with the six specialist skills. The optional change and evidence report uses Git and Node.js 18+.
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
   source: coding-orchestra
 ---
 
@@ -12,7 +12,11 @@ metadata:
 
 This skill coordinates a whole-project engagement: find out what state the project is really in, agree on what matters, fix it in an order that keeps the project working, and say honestly whether it is ready. It conducts; the specialist skills hold the domain depth.
 
-## Shape of the engagement
+## Reviewing changes or resuming a review
+
+For a scoped review, run `node scripts/delivery.mjs <repo>` from this skill's folder. Read [references/change-review.md](references/change-review.md) to select revisions or refresh evidence. Confirm the affected flows and inspect only the relevant lenses. Report uncertainties and stop after the roadmap for review-only requests. A scoped review cannot establish whole-project readiness.
+
+## Shape of a full engagement
 
 **1. Understand.** Learn what the product is for and who uses it, the stack, and how it is deployed. Run the project's own checks (install, typecheck, lint, tests, build) and record what is already broken before you touch anything. Identify the main user flows; if they are not clear from the code, ask.
 

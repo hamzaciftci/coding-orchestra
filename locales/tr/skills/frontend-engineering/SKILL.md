@@ -4,7 +4,7 @@ description: React, Next.js App Router ve Tailwind arayüzlerini profesyonel sev
 license: MIT
 compatibility: Next.js App Router ve Tailwind CSS kullanan React için yazılmıştır. Kalite çıtası ve cila incelemesi her component framework'ü için geçerlidir.
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
   source: coding-orchestra
 ---
 
@@ -36,6 +36,14 @@ Cila davranışı değiştirmemelidir. Form gönderimi, navigasyon, analytics ho
 
 ## Doğrulama
 
-Herhangi bir yolun varsa (bir dev server ve tarayıcı aracı, ekran görüntüleri, projenin görsel ya da end-to-end testleri) sonuca tarayıcıda, mobil ve masaüstü genişliklerinde ve her iki temada bak. Typecheck, lint ve testleri çalıştır. Render edilmiş halini göremediysen bunu açıkça söyle; yalnızca derlenmiş bir UI doğrulanmış değildir.
+Tarayıcıda her temayı 360 ve 1440 px genişlikte `empty`, `loading`, `error` ve `success` durumlarında dene. Tab ile forma gir, örnek veri yaz, gönder, hata oluştur ve yeniden dene. Klavye odağının beklenen kontrolde görünür olduğunu, durum mesajını ve sayfada yatay taşma olmadığını doğrula. Yükleme sırasında ve hatadan sonra girdiyi karşılaştır. Typecheck, lint ve testleri ayrıca çalıştır.
+
+Her ekran ve tema için [scripts/ui-report.mjs](scripts/ui-report.mjs) betiğini `node scripts/ui-report.mjs evidence.json` komutuyla çalıştır. Sekiz gerçek gözlemi JSON dizisi olarak ver. `evidence` alanına bir iz kaydı referansı ya da somut bir elle kontrol gözlemi ekle. Tek satırlık örnek biçimi gösterir.
+
+```json
+[{"width":360,"state":"error","visible":true,"noOverflow":true,"focusVisible":true,"inputPreserved":true,"evidence":"Trace 7, retry step"}]
+```
+
+`inputPreserved` yükleme ve hata durumlarında geçerli. Ekran görüntüleri için her satıra `screenshot` alanında PNG yolu ekle. Belirtilen genişliklerde sekiz ayrı dosya kullan. Betik PNG başlığını ve boyutları denetler. Görüntüleri ayrıca incele. Başarısız kontrol `failed` (çıkış 1), eksik veya yinelenen gözlem `unverified` yani doğrulanmadı (çıkış 2) sonucunu verir. Sekiz gözlem de tam ve başarılıysa sonuç `passed` olur (çıkış 0).
 
 Global token'larda, temada ya da paylaşılan temel component'lerde yapılan değişiklikler her ekranı etkiler. Bunlara dokunduktan sonra ilgisiz birkaç ekranı kontrol et ve özetinde değişikliğin erişim alanından bahset.

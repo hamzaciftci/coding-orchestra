@@ -4,7 +4,7 @@ description: Checks whether a web project is ready to ship and closes the gaps, 
 license: MIT
 compatibility: Helper scripts need Node.js 18+. Platform notes are written for Next.js on Vercel with PostgreSQL (Supabase, Prisma); the method applies to other serverless hosts.
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
   source: coding-orchestra
 ---
 
@@ -30,13 +30,19 @@ The deliverable is a go / no-go verdict the user can trust, with the evidence be
    It reports variables the code reads but the example file does not document, public-prefixed names that look like secrets, env files tracked by git, and whether startup validation exists.
 3. **Check production fit.** Read [references/production-pitfalls.md](references/production-pitfalls.md) and look for each failure mode in the code. These are the things that pass local development and break on the platform: runtime mismatches, connection exhaustion, in-memory state, cron paths, caching defaults, migration commands.
 4. **Work through** [references/release-checklist.md](references/release-checklist.md). Every item gets a status and the evidence for it.
-5. **After a deployment exists** (preview or production), verify it:
+5. **After a deployment exists** (preview or production), verify it with [scripts/smoke.mjs](scripts/smoke.mjs).
 
    ```
    node scripts/smoke.mjs https://<deployment-url> / /login /api/health
    ```
 
-   GET requests only. It reports status, timing and which security headers are present. Follow it with the critical user flow by hand or with the project's end-to-end tests.
+   For an API where a login page could return 200, run `node scripts/smoke.mjs https://<deployment-url> --config checks.json` with a file like this one.
+
+   ```json
+   {"checks":[{"path":"/api/health","status":200,"contentType":"application/json","required":["version"],"json":{"ok":true,"db.status":"up"}}]}
+   ```
+
+   Only `path` is required. The default accepts any 2xx. Media type ignores parameters. Dot paths check presence in `required` and exact scalar values in `json`. JSON reads stop at 1 MiB and reports omit bodies. Use only public paths and non-sensitive expectations. GET only, same origin, redirects never followed. Exit 0 passes, 1 fails a check, 2 rejects the plan. Verify the critical user flow separately.
 
 ## Giving the verdict
 

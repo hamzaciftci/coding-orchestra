@@ -71,7 +71,7 @@ Para, yetkiler ve veriyi yok eden admin işlemleri için aktörü, işlemi, hede
 
 | Değişiklik | Mevcut client'lar |
 |---|---|
-| Opsiyonel bir response alanı eklemek | Güvenli |
+| Opsiyonel bir response alanı eklemek | Tüm eski istemcilerin bilinmeyen alanları yok saydığını doğrula |
 | Default'u olan opsiyonel bir request alanı eklemek | Güvenli |
 | Zorunlu bir request alanı eklemek | Bozar |
 | Bir alanı kaldırmak ya da yeniden adlandırmak | Bozar |

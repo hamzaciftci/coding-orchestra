@@ -4,7 +4,7 @@ description: Designs and changes PostgreSQL schemas (Prisma, Supabase, SQL migra
 license: MIT
 compatibility: Written for PostgreSQL with Prisma or Supabase migrations. The compatibility rules apply to any relational database and HTTP API.
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
   source: coding-orchestra
 ---
 
@@ -43,7 +43,7 @@ Writing the migration file and showing it is always fine. Applying it is the use
 
 ## API contracts
 
-Treat a published response or request shape as something other code is compiled against. Additive, optional changes are safe; everything else needs a transition (new field alongside old, or a new version) and a search for consumers first. Return explicit, selected fields so that a column added to a table tomorrow does not leak through an endpoint written today.
+Check old requests against the new server and new responses against old readers. Select fields explicitly. Even an optional output can break a strict reader. For a field change, use [the compatibility guide](references/contract-compatibility.md) and run `node scripts/compare-contracts.mjs old.json next.json` from this skill directory. Verify unknown behavior with a real consumer before release.
 
 ## Reporting
 

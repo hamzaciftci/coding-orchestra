@@ -1,10 +1,10 @@
 ---
 name: production-delivery
-description: Bir web projesi üzerinde uçtan uca canlıya hazırlık çalışması yürütür; güvenlik, backend, veri, frontend, testler ve deploy alanlarında denetim, önceliklendirilmiş bir yol haritası, doğrulanmış dikey dilimler halinde teslim edilen düzeltmeler ve son bir go / no-go raporu içerir. Kullanıcı tek bir belirli değişiklik yerine projenin bütününün bitirilmesini, devralınmasını, uçtan uca denetlenmesini ya da canlıya hazır, yayına hazır, production-ready hale getirilmesini istediğinde kullanılır.
+description: Bir web projesinde canlıya hazırlık denetimini, önceliklendirilmiş yol haritasını, doğrulanmış düzeltmeleri ve yayın kararını yönetir. Kullanıcı bütün projeyi bitirmek, devralmak, uçtan uca denetlemek, yayına hazırlamak, Git farkının katmanlara etkisini incelemek veya eski bir denetime kanıtları kontrol ederek devam etmek istediğinde kullanılır.
 license: MIT
-compatibility: Tek başına çalışır. Diğer Coding Orchestra skill'leri (security-audit, backend-engineering, database-api-design, frontend-engineering, testing-qa, deployment-readiness) kuruluysa daha derine iner.
+compatibility: Tek başına veya altı uzman skill ile çalışır. İsteğe bağlı değişiklik ve kanıt raporu Git ve Node.js 18+ gerektirir.
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
   source: coding-orchestra
 ---
 
@@ -12,7 +12,11 @@ metadata:
 
 Bu skill, projenin bütününü kapsayan bir çalışmayı koordine eder: projenin gerçekte hangi durumda olduğunu öğren, neyin önemli olduğunda anlaş, projeyi çalışır tutan bir sırayla düzelt ve hazır olup olmadığını dürüstçe söyle. Bu skill yönetir; alan derinliği uzman skill'lerdedir.
 
-## Çalışmanın biçimi
+## Değişiklikleri inceleme veya denetime devam etme
+
+Belirli bir değişiklik için bu skill'in dizininden `node scripts/delivery.mjs <repo>` komutunu çalıştır. Sürüm seçmek veya kanıtları yeniden kontrol etmek için [references/change-review.md](references/change-review.md) dosyasını oku. Etkilenen akışları teyit et ve yalnızca ilgili uzmanlık alanlarını incele. Belirsizlikleri bildir. Kullanıcı yalnızca inceleme istediyse yol haritasından sonra dur. Sınırlı bir inceleme tüm projenin yayına hazır olduğunu göstermez.
+
+## Tam kapsamlı çalışmanın biçimi
 
 **1. Anla.** Ürünün ne için olduğunu ve kimin kullandığını, stack'i ve nasıl deploy edildiğini öğren. Projenin kendi kontrollerini (install, typecheck, lint, testler, build) çalıştır ve herhangi bir şeye dokunmadan önce neyin zaten bozuk olduğunu kaydet. Ana kullanıcı akışlarını belirle; koddan net anlaşılmıyorlarsa sor.
 

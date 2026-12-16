@@ -4,7 +4,7 @@ description: Builds and changes server-side code in Next.js and Node serverless 
 license: MIT
 compatibility: Written for Next.js (App Router) and Node on serverless hosts with PostgreSQL via Prisma or Supabase. The questions apply to any backend.
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
   source: coding-orchestra
 ---
 
@@ -30,6 +30,7 @@ Serverless and the App Router change several things a model trained on Express-s
 
 - Read [references/request-handling.md](references/request-handling.md) when writing or reviewing handlers and actions: auth, authorization, validation, errors, response shape, pagination.
 - Read [references/async-and-runtime.md](references/async-and-runtime.md) when the work involves webhooks, cron, queues, payments, transactions, rate limits, caching or runtime configuration.
+- For partial refunds or competing order updates, use [the refund transaction example](references/refund-events.md) to choose a deduplication key, ordering rule and recovery point.
 
 ## Stop and ask first
 
