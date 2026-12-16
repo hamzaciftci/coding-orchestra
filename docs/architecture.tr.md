@@ -44,11 +44,13 @@ Bu yaklaşımda ayrıntılar gerektiğinde yüklenir (*progressive disclosure*).
 
 ## Kontrolleri yerelde çalıştırma
 
-Depo kökünde `v1.1.0` etiketine erişebilen bir Git kopyasıyla ve CI matrisindeki Node.js sürümlerinden biriyle çalışın. Aşağıdaki test komutu Bash kullanır.
+Depo kökünde `v1.1.0` etiketine erişebilen bir Git kopyasıyla ve [CI matrisindeki](#değişiklikten-sürüme) Node.js sürümlerinden biriyle çalışın. Aşağıdaki test komutu Bash kullanır. İlk komut başarısız olursa [karşılaştırma etiketini indirme adımına](../CONTRIBUTING.md#checking-your-change) bakın.
 
 ```bash
 git rev-parse --verify 'v1.1.0^{commit}'
 node evals/validate.mjs
+node evals/context-cost.mjs --check-readme
+node evals/quality/check.mjs
 node --test --test-concurrency=1 evals/tests/*.test.mjs
 node evals/context-cost.mjs --lang en
 node evals/context-cost.mjs --lang tr
@@ -57,6 +59,18 @@ node evals/context-cost.mjs --lang tr
 [Doğrulayıcı](../evals/validate.mjs) beklenen becerileri, üst verileri, kaynakları, iki dilin yapısını, betiklerin birebir aynı olduğunu ve sürüm numaralarını denetler. [Çevrimdışı testler](../evals/tests/) kurucuları, smoke kontrollerini ve doğrulamayı sınar. Bağlam karşılaştırması karakter sayısından yaklaşık token sayısı çıkarır. Geçmiş verilerden kaynaklanan bilinen uyarı ve ayrı model testleri için [değerlendirme yöntemlerine](../evals/README.md) bakın. [Kayıtlı sonuçlar](../evals/RESULTS.md) belirli deneylere aittir. Statik kontroller çeviri kalitesini veya gerçek bir oturumda hangi becerinin seçileceğini doğrulayamaz.
 
 ## Değişiklikten sürüme
+
+```mermaid
+flowchart TD
+    A["İncelenen commit"] --> B["Linux, Windows ve macOS üzerinde Validate"]
+    B --> C["Linux üzerinde İngilizce ve Türkçe ZIP oluşturma"]
+    C --> D["İki ZIP dosyasını SHA256SUMS ile doğrulama"]
+    D --> E{"Proje sorumlusu sürümü yayımlıyor mu?"}
+    E -->|Evet| F["İndirilen arşivleri doğrulama"]
+    E -->|Hayır| G["Sürüm yayımlanmaz"]
+```
+
+[Paketleme komutu](../CONTRIBUTING.md#release-checks) bir Git commit'ini okur. [İndirme sonrası kontroller](../SECURITY.md#arşivi-doğrulama) yayımlanan arşivleri doğrular. Kurulum betiği ise yerel düzenlemeleri saptamak için her becerinin dizinini kendi kataloğuyla karşılaştırır.
 
 1. İki dili eş zamanlı güncelleyin. Yardımcı betiklerde İngilizce kaynağı düzenledikten sonra `node evals/sync-scripts.mjs` çalıştırın ve farkları inceleyin. [Katkı rehberini](../CONTRIBUTING.md) izleyin.
 2. Becerilerin üst verileri, iki dilin taşınabilir eklenti ve Claude Code bildirim dosyaları, katalog ve son [değişiklik kaydı](../CHANGELOG.md) aynı sürümü göstermeli. `node evals/validate.mjs --expect-version v2.2.0` komutundaki örnek etiketi hedef sürümle değiştirerek çalıştırın.

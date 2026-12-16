@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [2.2.0] — 2026-12-16
 
+[English ZIP](https://github.com/hamzaciftci/coding-orchestra/releases/download/v2.2.0/coding-orchestra-en-v2.2.0.zip) · [Türkçe ZIP](https://github.com/hamzaciftci/coding-orchestra/releases/download/v2.2.0/coding-orchestra-tr-v2.2.0.zip) · [SHA256SUMS](https://github.com/hamzaciftci/coding-orchestra/releases/download/v2.2.0/SHA256SUMS) · [Verify downloads](SECURITY.md#checking-a-release)
+
 ### Added
 - Stage a local Codex marketplace with separate English and Turkish packages, portable manifests, matching icons and a duplicate-install checker.
 - Validate 14 bilingual quality cases offline, simulate CLI results, and export a single case for Claude plugin eval. The opt-in runner prints a plan before any model use.

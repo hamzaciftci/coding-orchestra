@@ -6,6 +6,13 @@ Her hedef için **tek bir kurulum yöntemi** seçin. Claude Code eklentisinde ko
 
 ## Kurulum
 
+| Amaç | Başlangıç noktası |
+| --- | --- |
+| Claude Code'da eklenti adıyla başlayan komutları kullanmak | [Claude Code eklentisi](#claude-code-eklentisi) |
+| Codex'e yerel eklenti kataloğu eklemek | Tam depo kopyasıyla [Codex eklentisi](#codex-eklentisi) |
+| Belirli becerileri seçmek veya tek projeye kurmak | Tam depo kopyası ya da kaynak kodu arşiviyle [Bash veya PowerShell](#bash-veya-powershell) |
+| Kurulum betiği çalıştırmadan beceri kopyalamak | [Dil arşivini doğrulayın](../SECURITY.md#arşivi-doğrulama) ve [elle kurulum](#elle-kurulum) adımlarını izleyin. |
+
 ### Claude Code eklentisi
 
 Claude Code içinde önce aşağıdaki komutu çalıştırın. Ardından [eklenti kataloğundan](../.claude-plugin/marketplace.json) **tek bir dil** seçin.
@@ -23,7 +30,7 @@ Claude Code'da uygun kapsamı seçin (user, project veya local). Eklenti güncel
 
 ### Codex eklentisi
 
-Her ortamda tek kurulum yöntemi seçin. Repo kökünde yeni bir yerel marketplace dizini oluşturun. Codex bu dizini kullandığı sürece dizini koruyun.
+Her ortamda tek kurulum yöntemi seçin. Depo kökünde yerel eklenti kataloğu için yeni bir dizin oluşturun. Codex bu dizini kullandığı sürece dizini koruyun.
 
 ```bash
 node evals/plugins/stage.mjs ../coding-orchestra-market
@@ -32,7 +39,11 @@ codex plugin add coding-orchestra-tr@coding-orchestra
 codex plugin list --json | node evals/plugins/check.mjs
 ```
 
-Son komut etkin plugin'leri denetler. Doğrudan kopyalanan skill'leri de kontrol etmek için mevcut kurulum dizinini komutun sonuna ekleyin. Ayrıntılar [yerel marketplace kılavuzunda](../evals/plugins/README.md).
+Son komut etkin eklentileri denetler. Daha önce becerileri doğrudan `~/.agents/skills` altına kurduysanız bu dizini de [çift kurulum kontrolüne](../evals/plugins/README.md) ekleyin.
+
+```bash
+codex plugin list --json | node evals/plugins/check.mjs "$HOME/.agents/skills"
+```
 
 ### Bash veya PowerShell
 
@@ -129,14 +140,17 @@ Eski becerilerden hangilerinin kaldırılacağını görmek için bu seçenekler
 
 ## Güncelleme ve kaldırma
 
-- [GitHub Releases](https://github.com/hamzaciftci/coding-orchestra/releases/latest) üzerinden dilinize ait ZIP ve `SHA256SUMS` dosyasını indirin. Çıktıyı aynı dosya adının satırıyla karşılaştırın. PowerShell'de `Get-FileHash -Algorithm SHA256 <dosya>`, macOS veya Linux'ta `shasum -a 256 <dosya>` kullanın. Betikler için tam kaynak kodunu indirin.
-- Git ile güncellemek için temiz kopyada `git pull --ff-only` çalıştırın. İlk kurulumdaki dil, agent ve kapsam seçeneklerini aynen koruyun. Önce `--dry-run` veya `-DryRun` ile inceleyin.
-- Eklentiyi kurduğunuz istemcinin plugin yöneticisinden kaldırın. Elle veya betikle kurduysanız yalnızca kurduğunuz skill klasörlerini taranan dizinin dışına taşıyın. Özel değişiklikleri ve diğer paketleri koruyun. Yeni oturumda listeyi kontrol edin.
+- Elle güncelleme için [GitHub Releases](https://github.com/hamzaciftci/coding-orchestra/releases/latest) üzerinden dilinize ait ZIP ve `SHA256SUMS` dosyasını indirin. [Arşivi açmadan önce doğrulayın](../SECURITY.md#arşivi-doğrulama). Kurulum betikleri için tam kaynak kodunu indirin.
+- Git ile güncellemek için temiz kopyada `git pull --ff-only` çalıştırın. İlk kurulumdaki dil, ajan ve kapsam seçeneklerini aynen koruyun. Önce `--dry-run` veya `-DryRun` ile inceleyin.
+- Eklentiyi kurduğunuz istemcinin eklenti yöneticisinden kaldırın. Elle veya betikle kurduysanız yalnızca kurduğunuz beceri klasörlerini taranan dizinin dışına taşıyın. Özel değişiklikleri ve diğer paketleri koruyun. Yeni oturumda listeyi kontrol edin.
 
 ## Sorun giderme
 
 | Belirti | Sonraki adım |
 | --- | --- |
+| ZIP içinde `install.sh` veya `install.ps1` yok | Dil arşivi elle kurulum içindir. Betikler için **Source code** arşivini indirin. |
+| Codex aynı beceriyi iki kez gösteriyor | Doğrudan kurulum yoluyla [çift kurulum kontrolünü](#codex-eklentisi) çalıştırın. Tek dil ve tek kurulum yöntemi seçin. Fazladan kopyayı kaldırmadan önce yerel düzenlemeleri koruyun. |
+| Smoke testi `2` döndürdü | URL ve yol seçeneklerini inceleyin. Aynı protokol, sunucu ve portu kullanan yollar seçin. Yetkili olduğunuz diğer hedefleri ayrı ayrı kontrol edin. |
 | Beceri görünmüyor | Çıktıdaki yolu, dili ve kapsamı kontrol edin. Eklenti kurulumundan sonra Claude Code'da `/reload-plugins` deneyin. Diğer durumlarda yeni bir oturum açın. |
 | Kurucu `2` döndürdü | Atlanan kayıtlarda yerel değişiklik veya aynı adlı başka bir beceri arayın. Diğer beceriler kurulmuş olabilir. İncelediğiniz tek bir çakışmayı gidermek için `--skill AD --force` veya `-Skill AD -Force` kullanın. Çıktıdaki yedek yolunu saklayın. |
 | Kurulum hatası (çıkış `1`) | Çelişen dil veya hedef seçeneklerini, eksik kataloğu, dosya sistemi kökünü ya da güvenli olmayan dizini kontrol edin. Kurtarma her beceri için ayrı yapılır. Bildirilen yolları inceleyip önizlemeyi tekrarlayın. |

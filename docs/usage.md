@@ -6,6 +6,13 @@ Choose **one** installation method per destination. The Claude Code plugin gives
 
 ## Install
 
+| Goal | Start here |
+| --- | --- |
+| Use namespaced commands in Claude Code | [Claude Code plugin](#claude-code-plugin) |
+| Register a local marketplace in Codex | [Codex plugin](#codex-plugin) from a full checkout |
+| Install selected skills or target a specific project | [Bash or PowerShell](#bash-or-powershell) from a full checkout or source archive |
+| Copy a skill without running an installer | [Verify a language ZIP](../SECURITY.md#checking-a-release), then use [manual installation](#manual-installation) |
+
 ### Claude Code plugin
 
 Run the marketplace command in Claude Code, then choose **one** language from the [marketplace](../.claude-plugin/marketplace.json).
@@ -32,7 +39,11 @@ codex plugin add coding-orchestra@coding-orchestra
 codex plugin list --json | node evals/plugins/check.mjs
 ```
 
-The last command checks enabled plugins. Append the path of an existing direct skill installation to include it in the check. [See the local marketplace guide](../evals/plugins/README.md) for details.
+The last command checks enabled plugins. If you previously installed skills directly into `~/.agents/skills`, include that directory in the [duplicate check](../evals/plugins/README.md).
+
+```bash
+codex plugin list --json | node evals/plugins/check.mjs "$HOME/.agents/skills"
+```
 
 ### Bash or PowerShell
 
@@ -129,7 +140,7 @@ English moved to `skills/` and became the default. Turkish moved to `locales/tr/
 
 ## Update or remove
 
-- Download the language ZIP and `SHA256SUMS` from [GitHub Releases](https://github.com/hamzaciftci/coding-orchestra/releases/latest). Compare its digest with the matching filename using `Get-FileHash -Algorithm SHA256 <file>` in PowerShell or `shasum -a 256 <file>` on macOS or Linux. Use the complete source for the installers.
+- For manual updates, download the language ZIP and `SHA256SUMS` from [GitHub Releases](https://github.com/hamzaciftci/coding-orchestra/releases/latest). [Verify the ZIP](../SECURITY.md#checking-a-release) before extraction. Use the complete source for the installers.
 - For Git updates, run `git pull --ff-only` from a clean checkout. Repeat the original agent, language and scope options, first with `--dry-run` or `-DryRun`.
 - Remove a plugin through its client's plugin manager. For script and manual installs, move only the skill folders you installed outside the scanned directory. Keep local edits and other packages intact. Check the list in a fresh session.
 
@@ -137,6 +148,9 @@ English moved to `skills/` and became the default. Turkish moved to `locales/tr/
 
 | Symptom | Next step |
 | --- | --- |
+| No `install.sh` or `install.ps1` in the ZIP | A language ZIP supports manual installation. Download **Source code** for the scripts. |
+| Codex lists a skill twice | Run the [duplicate check](#codex-plugin) with your direct install path. Keep one language and one installation method. Preserve any local edits before removing a copy. |
+| Smoke check exits with `2` | Review the URL and route arguments. Use paths on the same origin. Run separate checks for other authorized origins. |
 | Missing skill | Check the printed path, language and scope. After a plugin install, try `/reload-plugins` in Claude Code. Otherwise start a fresh session. |
 | Installer exits with `2` | Check skipped entries for local edits or a different skill. Other entries may have installed. To replace a reviewed conflict, select that one skill with `--skill NAME --force` or `-Skill NAME -Force`. Save the printed backup path. |
 | Installer error (exit `1`) | Check for conflicting language or target options, a missing catalog, a filesystem root or an unsafe directory. Recovery is per skill. Review the reported paths and rerun the preview. |

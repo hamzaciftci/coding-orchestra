@@ -44,11 +44,13 @@ This pattern is called progressive disclosure. General bug fixes and refactors c
 
 ## Reproduce the checks
 
-From the repository root, use Git with the `v1.1.0` tag available and a Node.js version from the CI matrix. The test command below uses Bash.
+From the repository root, use Git with the `v1.1.0` tag available and a Node.js version from the [CI matrix](#from-change-to-release). The test command below uses Bash. If the first command fails, see [how to fetch the baseline](../CONTRIBUTING.md#checking-your-change).
 
 ```bash
 git rev-parse --verify 'v1.1.0^{commit}'
 node evals/validate.mjs
+node evals/context-cost.mjs --check-readme
+node evals/quality/check.mjs
 node --test --test-concurrency=1 evals/tests/*.test.mjs
 node evals/context-cost.mjs --lang en
 node evals/context-cost.mjs --lang tr
@@ -57,6 +59,18 @@ node evals/context-cost.mjs --lang tr
 The [validator](../evals/validate.mjs) checks the expected skills, metadata, resources, bilingual structure, script parity and release versions. The [offline tests](../evals/tests/) exercise installers, smoke checks and validation. The context comparison estimates token counts from characters. See [evaluation methods](../evals/README.md) for the known historical warning and separate model-based tests. [Recorded results](../evals/RESULTS.md) describe specific runs. Static checks cannot verify translation quality or skill selection in a live session.
 
 ## From change to release
+
+```mermaid
+flowchart TD
+    A["Reviewed commit"] --> B["Validate on Linux, Windows and macOS"]
+    B --> C["Linux packages English and Turkish ZIPs"]
+    C --> D["Check both ZIPs against SHA256SUMS"]
+    D --> E{"Maintainer publishes release?"}
+    E -->|Yes| F["Verify downloaded ZIPs"]
+    E -->|No| G["No public release"]
+```
+
+The [packaging command](../CONTRIBUTING.md#release-checks) reads a Git commit. The [download checks](../SECURITY.md#checking-a-release) cover the published archives. The installer separately compares individual skill directories against its catalog to detect local edits.
 
 1. Keep both languages in sync. For helper changes, run `node evals/sync-scripts.mjs` after editing the English source, then review the diff. Follow the [contribution guide](../CONTRIBUTING.md).
 2. Check that skill metadata, both portable and Claude Code manifests, the marketplace and the latest [changelog](../CHANGELOG.md) entry agree. Run `node evals/validate.mjs --expect-version v2.2.0` with the intended tag in place of the example.

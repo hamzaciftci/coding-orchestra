@@ -13,7 +13,15 @@ In private, include the release tag or commit, affected component and language, 
 
 ## Checking a release
 
-Compare the downloaded archive's SHA-256 hash with its entry in the same [release's SHA256SUMS](https://github.com/hamzaciftci/coding-orchestra/releases/latest). For older versions, use the [matching release](https://github.com/hamzaciftci/coding-orchestra/releases). Stop if the hashes differ. Matching hashes check file integrity. Review the contents before granting an agent access to your project.
+Download a language ZIP and `SHA256SUMS` from the [same release](https://github.com/hamzaciftci/coding-orchestra/releases). Before extracting the ZIP, run one of these commands in the download directory. The examples use the [v2.2.0](https://github.com/hamzaciftci/coding-orchestra/releases/tag/v2.2.0) assets.
+
+| Shell | One English ZIP | Both language ZIPs |
+| --- | --- | --- |
+| Linux or Git Bash | `sha256sum coding-orchestra-en-v2.2.0.zip` | `sha256sum -c SHA256SUMS` |
+| macOS | `shasum -a 256 coding-orchestra-en-v2.2.0.zip` | `shasum -a 256 -c SHA256SUMS` |
+| PowerShell | `Get-FileHash -Algorithm SHA256 ./coding-orchestra-en-v2.2.0.zip` | Run the same command for `coding-orchestra-tr-v2.2.0.zip` too. |
+
+For individual files, compare the entire digest with the line for that exact filename in `SHA256SUMS`. Letter case is immaterial. The `-c` commands check every listed file and require both ZIPs. Stop if an entry is missing or a hash differs. A match confirms that the ZIP agrees with the checksum file. Review the contents before granting an agent access to your project.
 
 - Inspect the [installer options](docs/usage.md) with `--dry-run` or `-DryRun`. Review skipped files and backups before overriding any conflict.
 - Treat skill instructions as guidance. Limit the host agent's permissions and require explicit approval for deployments, destructive actions and changes involving secrets.
@@ -23,4 +31,18 @@ Compare the downloaded archive's SHA-256 hash with its entry in the same [releas
 
 Güvenlik bildirimlerinde teknik ayrıntıları gizli tutun. [Security sayfasında](https://github.com/hamzaciftci/coding-orchestra/security) özel bildirim seçeneği varsa onu kullanın. Yoksa [herkese açık bir issue](https://github.com/hamzaciftci/coding-orchestra/issues/new) üzerinden yalnızca özel iletişim kanalı isteyin. Proje sahibi kanalı doğrulayana kadar ayrıntı paylaşmayın.
 
-Sürüm, bileşen, dil, çalışma ortamı, beklenen ve gözlenen davranış ile etkiyi özel kanalda iletin. Örnekte yapay veri kullanın. Anahtar, parola veya kişisel veri paylaşmayın. Arşiv özetini aynı sürümün `SHA256SUMS` dosyasıyla karşılaştırın ve [kurulum önizlemesini](docs/usage.tr.md) inceleyin. Araçları yalnızca yetkili olduğunuz sistemlerde çalıştırın.
+Özel kanalda sürüm etiketini veya commit kimliğini, bileşeni, dili, ajanı, işletim sistemini, çalışma ortamı sürümlerini, beklenen ve gözlenen davranışı, olası etkiyi ve doğruladığınız geçici çözümü belirtin. Örnekte yapay veri kullanın. Anahtar, parola veya kişisel veri paylaşmayın. Bir erişim anahtarının açığa çıktığından şüpheleniyorsanız sağlayıcının iptal sürecini hemen uygulayın.
+
+### Arşivi doğrulama
+
+[Aynı sürümden](https://github.com/hamzaciftci/coding-orchestra/releases) Türkçe ZIP dosyasını ve `SHA256SUMS` dosyasını indirin. Örneğin v2.2.0 için indirme dizininde aşağıdaki komutlardan birini çalıştırın.
+
+| Ortam | Türkçe arşivin SHA-256 özeti |
+| --- | --- |
+| Linux veya Git Bash | `sha256sum coding-orchestra-tr-v2.2.0.zip` |
+| macOS | `shasum -a 256 coding-orchestra-tr-v2.2.0.zip` |
+| PowerShell | `Get-FileHash -Algorithm SHA256 ./coding-orchestra-tr-v2.2.0.zip` |
+
+Özetin tamamını `SHA256SUMS` içindeki aynı dosya adına ait satırla karşılaştırın. Büyük ve küçük harf farkını yok sayın. Satır yoksa veya özet farklıysa kurulumu durdurun. [Yukarıdaki tabloda](#checking-a-release) yer alan `-c` komutları her iki arşivin de indirilmesini gerektirir.
+
+Eşleşme, arşivin özet dosyasıyla tutarlı olduğunu gösterir. Ajana erişim vermeden önce dosyaları ve [kurulum önizlemesini](docs/usage.tr.md) inceleyin. Yayın, veri silme ve gizli bilgileri etkileyen değişiklikler için açık onay isteyin. Yalnızca yetkili olduğunuz sistemleri inceleyin. Smoke testi gerçek HTTP istekleri gönderir. URL'lere gizli bilgi eklemeyin ve paylaşmadan önce raporları kontrol edin.
