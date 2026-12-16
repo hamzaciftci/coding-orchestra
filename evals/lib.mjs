@@ -8,6 +8,11 @@ export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)
 export const V1_REF = "v1.1.0";
 export const SKILL_ROOTS = { en: "skills", tr: "locales/tr/skills" };
 export const V1_ROOTS = { en: "skills-en", tr: "skills" };
+// Independent of directory discovery so losing both translations cannot pass parity.
+export const EXPECTED_SKILLS = [
+  "backend-engineering", "database-api-design", "deployment-readiness",
+  "frontend-engineering", "production-delivery", "security-audit", "testing-qa",
+];
 
 // Minimal frontmatter parser for the subset used in SKILL.md files:
 // top-level `key: value` pairs and one level of nested string maps.
@@ -21,6 +26,7 @@ export function parseFrontmatter(text) {
     const nested = /^\s+([A-Za-z0-9_-]+):\s*(.*)$/.exec(line);
     const top = /^([A-Za-z0-9_-]+):\s*(.*)$/.exec(line);
     if (top) {
+      if (Object.hasOwn(data, top[1])) throw new Error(`duplicate frontmatter key: ${top[1]}`);
       const value = unquote(top[2]);
       if (top[2] === "") {
         data[top[1]] = {};
@@ -30,6 +36,7 @@ export function parseFrontmatter(text) {
         parent = null;
       }
     } else if (nested && parent) {
+      if (Object.hasOwn(data[parent], nested[1])) throw new Error(`duplicate frontmatter key: ${parent}.${nested[1]}`);
       data[parent][nested[1]] = unquote(nested[2]);
     } else {
       throw new Error(`unsupported frontmatter line: ${line}`);

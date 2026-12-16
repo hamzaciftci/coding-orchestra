@@ -5,13 +5,18 @@ Tools for checking that a change to the skills is an improvement and not only a 
 | What | Command | Needs a model? |
 |---|---|---|
 | Structure, spec compliance, size budgets, links, EN/TR parity, manifests | `node evals/validate.mjs` | no |
+| Validator regression tests and replay of six saved selection runs | `node --test evals/tests/validation.test.mjs` | no |
 | Context footprint, v1 vs current | `node evals/context-cost.mjs [--lang tr]` | no |
 | Skill selection from descriptions | `evals/trigger/` | yes |
 | Audit quality on seeded flaws | `evals/audit/` | yes |
 
 ## validate.mjs
 
-Fails on anything that would stop a skill loading in a compliant agent or would let the two languages drift: non-spec frontmatter keys, a name that does not match its folder, an over-long description, a `SKILL.md` over budget, a reference or script that `SKILL.md` never mentions, broken links, files that differ in structure between English and Turkish, scripts that are not byte-identical, and manifest or version mismatches. Run it before every commit.
+Run `node evals/validate.mjs` before every commit. It checks the seven expected names in both languages, frontmatter, size budgets, local file links, Codex interface fields, resource paths, Markdown structure and byte-for-byte script parity. It also checks both marketplace entries, plugin manifests and the latest release heading in `CHANGELOG.md`. This static check cannot establish translation quality or prove that an agent discovers a skill.
+
+For a release, add `--expect-version v2.0.1` with the intended tag. The leading `v` is optional. The command fails if the tag disagrees with the package metadata.
+
+One historical warning is expected. In `results/2026-10-05/audit.json`, run 11 (Haiku, first v2 draft) reports 14 + 6 out of 30 but lists only nine missed items. The original report is unavailable. The validator preserves the recorded numbers and rejects other score/count discrepancies.
 
 ## context-cost.mjs
 
@@ -23,7 +28,7 @@ Does the agent pick the right skill from the descriptions alone, and does it sta
 
 - `queries.json`: 46 requests in English and Turkish. 32 should activate a skill; 14 are out of scope, including near misses (a bug fix, a refactor, a CI workflow, a React Native feature).
 - `prompt.mjs` prints a prompt containing one version's skill listing and all requests.
-- `score.mjs` scores the JSON a model returns.
+- `score.mjs` expects a single JSON object with each ID from `"1"` through `"46"` exactly once. Each answer must be a skill name for that version or an explicit `null`. Missing, extra, duplicate or invalid entries fail the whole run before any score is printed.
 
 ```bash
 node evals/trigger/prompt.mjs --version v2 --lang en > prompt.txt
