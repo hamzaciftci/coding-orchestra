@@ -15,94 +15,123 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6E56CF" alt="MIT lisansı"></a>
 </p>
 
-**Coding Orchestra**, Next.js ve serverless projeleri için [Agent Skills](https://agentskills.io/home) biçiminde yedi beceri sunar. Bunları [Claude Code](https://claude.com/product/claude-code) ve [Codex](https://openai.com/codex/) ile yerel projenizde kullanabilirsiniz. Yayın incelemesi istediğinizde ajan, yayını engelleyen sorunları kodda gösterir ve hangi düzeltmelere öncelik vermeniz gerektiğini açıklar.
+**Uygulamanız çalışıyor. Peki yayına hazır mı?** Coding Orchestra, [Claude Code](https://claude.com/product/claude-code) veya [Codex](https://openai.com/codex/) ile kendi projenizi incelerken neyin bozulabileceğini, önce neyi düzeltmeniz gerektiğini ve düzeltmeyi nasıl sınayacağınızı görmenize yardımcı olur.
+
+Paket, özellikle Next.js ve serverless web uygulamaları için hazırlanmış yedi [beceri](https://agentskills.io/home) içerir. Her beceri, kodlama aracınıza belirli bir işi nasıl inceleyeceğini anlatan bir rehberdir. Aracınız gerektiğinde paketteki küçük kontrol betiklerini de çalıştırabilir.
 
 <p align="center">
-  <a href="docs/usage.tr.md"><strong>Kılavuz</strong></a> ·
-  <a href="docs/architecture.tr.md"><strong>Teknik rehber</strong></a> ·
-  <a href="https://github.com/hamzaciftci/coding-orchestra/releases/latest"><strong>Son sürümü indir</strong></a>
+  <a href="#beceriler"><strong>Beceriler</strong></a> ·
+  <a href="#hızlı-başlangıç"><strong>Kurulum</strong></a> ·
+  <a href="#kullanım"><strong>İlk inceleme</strong></a> ·
+  <a href="docs/examples/refunds.tr.md"><strong>Örnek rapor</strong></a>
 </p>
 
-<p align="center">
-  <a href="#hızlı-başlangıç">Hızlı&nbsp;başlangıç</a> · <a href="#beceriler">Beceriler</a> · <a href="#kullanım">Kullanım</a> · <a href="#yayın-öncesi-değişikliği-inceleyin">İade&nbsp;örneği</a> · <a href="#mimari">Mimari</a> · <a href="#testler">Testler</a> · <a href="#dağıtım">Dağıtım</a> · <a href="#sonuçlar">Sonuçlar</a> · <a href="#changelog">CHANGELOG</a>
-</p>
+## Ne kazanırsınız?
+
+- **Nereden başlayacağınızı bilirsiniz.** Yarım kalmış bir projede hangi işlerin eksik olduğunu ve hangilerinin yayını engellediğini öncelik sırasıyla görürsünüz.
+- **Bir değişikliğin başka nereleri etkilediğini görürsünüz.** Örneğin sipariş sistemindeki bir değişikliğin eski uygulama sürümlerini bozup bozmayacağını inceletebilirsiniz.
+- **Kararınızı kanıta dayandırırsınız.** Ajanın bulguları dosya ve satırlarıyla göstermesini, çalıştırdığı testleri ve henüz doğrulayamadığı noktaları ayrı yazmasını isteyebilirsiniz.
+
+> **Örnek karar — Kısmi iadeyi açalım mı?**
+>
+> Şimdilik kapalı tutun. Sunucu başarılı yanıt veriyor ama uygulamanın eski sürümü yeni sipariş durumunu okuyamıyor. Kısmi iadeyi ancak ilgili uygulamalar yeni durumu okuyabildiğinde ve yayın kontrolleri geçtiğinde açın. [Örnek raporu okuyun.](docs/examples/refunds.tr.md)
+
+## Beceriler
+
+Becerileri bir yazılım ekibindeki roller gibi düşünebilirsiniz. **Bir koordinatör ve altı uzmanlık** aynı kodlama aracında çalışır. Yedi ayrı model kurmanız gerekmez.
+
+| Beceri | Ekipteki karşılığı | Size nasıl yardımcı olur? |
+| --- | --- | --- |
+| 🎻 [`production-delivery`](locales/tr/skills/production-delivery/SKILL.md) | Teknik lider | Projenin tamamını inceler, işleri önceliklendirir ve değişikliklerden önce onayınızı ister. |
+| 🛡️ [`security-audit`](locales/tr/skills/security-audit/SKILL.md) | Güvenlik uzmanı | Yetkili olduğunuz uygulamada kimlerin hangi verilere erişebildiğini inceler ve riskleri kanıtlarıyla raporlar. |
+| ⚙️ [`backend-engineering`](locales/tr/skills/backend-engineering/SKILL.md) | Backend geliştirici | Sunucu işlemlerini inceler. Örneğin aynı ödeme bildirimi iki kez gelirse ne olacağını kontrol eder. |
+| 🗄️ [`database-api-design`](locales/tr/skills/database-api-design/SKILL.md) | Veritabanı mimarı | Veri ve API değişikliklerini eski uygulama sürümlerini de gözeterek aşamalı planlar. |
+| 🎨 [`frontend-engineering`](locales/tr/skills/frontend-engineering/SKILL.md) | Frontend geliştirici | Ekranın yüklenirken, hata verdiğinde ve klavyeyle kullanıldığında nasıl davrandığını inceler. |
+| 🧪 [`testing-qa`](locales/tr/skills/testing-qa/SKILL.md) | Test mühendisi | En riskli kullanıcı işlemlerini belirler ve farklı kullanıcı rolleri için test senaryoları hazırlar. |
+| 🚀 [`deployment-readiness`](locales/tr/skills/deployment-readiness/SKILL.md) | DevOps uzmanı | Yayın öncesi eksikleri, yayın sonrası kontrolleri ve gerektiğinde eski sürüme dönüş adımlarını çıkarır. |
+
+Nereden başlayacağınızdan emin değilseniz `production-delivery` ile [altı alanı birlikte inceleyin](locales/tr/skills/production-delivery/references/audit-lenses.md). Tek bir sorunuz varsa ilgili beceriyi doğrudan kullanabilirsiniz.
 
 ## Hızlı başlangıç
 
-**Örnek inceleme** · [Kısmi iadeyi yayına açabilir miyiz?](docs/examples/refunds.tr.md) Eski bir istemci, başarılı bir HTTP yanıtı alsa bile sipariş durumunu okuyamayabilir.
-
-Her hedef için tek bir kurulum yöntemi ve dil seçin. [Kurulum kılavuzu](docs/usage.tr.md#kurulum) proje kapsamını, çevrimdışı kopyalamayı, [güncellemeleri](docs/usage.tr.md#güncelleme-ve-kaldırma) ve [v1’den geçişi](docs/usage.tr.md#v1den-geçiş) anlatır.
+Önce kullandığınız aracı seçin. Aynı hedefe **tek yöntemle, tek dilde** kurulum yapın. Aşağıdaki komutlar Türkçe becerileri kurar. [İngilizce kurulum](README.md#quick-start) da mevcut.
 
 ### Claude Code eklentisi
 
-İki komutu da Claude Code içinde çalıştırın.
+Claude Code'u açın ve aşağıdaki komutları **Claude Code içinde** sırayla çalıştırın. İlki kataloğu ekler, ikincisi Türkçe eklentiyi kurar.
 
 ```text
 /plugin marketplace add hamzaciftci/coding-orchestra
 /plugin install coding-orchestra-tr@coding-orchestra
 ```
 
+Kurulum kapsamını seçin. Eklenti görünmezse `/reload-plugins` çalıştırın veya yeni bir oturum açın. Ardından [ilk incelemeye geçin](#kullanım).
+
 ### Codex
 
-[Yerel Codex eklentisini](docs/usage.tr.md#codex-eklentisi) kurun veya aşağıdaki betikleri kullanın. Betikle kurulum için depoyu klonlayıp dizine geçin.
+**1. Paketi indirin.** Git kuruluysa terminalde şu komutları çalıştırın. Git kullanmıyorsanız [son sürümden](https://github.com/hamzaciftci/coding-orchestra/releases/latest) **Source code (zip)** dosyasını açıp terminalde `install.sh` ve `install.ps1` dosyalarının olduğu klasöre geçin.
 
 ```bash
 git clone https://github.com/hamzaciftci/coding-orchestra.git
 cd coding-orchestra
 ```
 
-**Bash** · İlk komutla hedefi kontrol edin. Kurmak için ikinci komutu çalıştırın.
+**2. Kullandığınız terminale uygun komutları seçin.** Önce yalnızca ilk satırı çalıştırın. Dosya yazmadan hedefi gösterir. Yolun kullanıcı klasörünüzdeki `.agents/skills` dizinini gösterdiğini kontrol edin. Windows’ta yol `\.agents\skills` ile biter. Kurmak için ikinci satırı çalıştırın.
 
-```bash
-./install.sh --agent codex --tr --dry-run
-./install.sh --agent codex --tr
-```
-
-**Windows PowerShell 5.1+** · İlk komut önizlemeyi gösterir, ikincisi kurulumu yapar.
+**Windows · PowerShell 5.1 veya üzeri**
 
 ```powershell
 ./install.ps1 -Agent codex -Tr -DryRun
 ./install.ps1 -Agent codex -Tr
 ```
 
-Her iki ajana da kurmak için `codex` yerine `all` yazın. Varsayılan dil İngilizcedir. İngilizce kurulum için `--tr` veya `-Tr` seçeneğini kaldırın ya da `coding-orchestra@coding-orchestra` eklentisini seçin. Codex için varsayılan hedef `~/.agents/skills/` dizinidir.
+**macOS, Linux veya Git Bash**
 
-### İlk inceleme
+```bash
+./install.sh --agent codex --tr --dry-run
+./install.sh --agent codex --tr
+```
 
-Uygulamanızı yeni bir ajan oturumunda açıp şu isteği deneyin.
+**3. Kurulumu kontrol edin.** Kendi projenizde yeni bir Codex oturumu açın. `/skills` listesinde `production-delivery` becerisini arayın. Göremiyorsanız [sorun giderme adımlarına](docs/usage.tr.md#sorun-giderme) bakın.
 
-> Cuma günü ödeme akışını yayına alacağız. Satın alma düğmesinden sipariş kaydına kadar akışı incele. Yayını engelleyen sorunları dosya ve satırlarıyla listele, çalıştıramadığın kontrolleri belirt ve değişiklik yapmadan önce onayımı bekle.
+<details>
+<summary>Diğer kurulum seçenekleri, güncelleme ve kaldırma</summary>
 
-Yanıtı [denetim ve yol haritası şablonuyla](locales/tr/skills/production-delivery/references/templates.md#denetim-raporu-ve-yol-haritası) karşılaştırın.
+Betiklerle her iki araca kurulum için `codex` yerine `all` yazın. İngilizce varsayılan dildir. İngilizce kurulum için `--tr` veya `-Tr` seçeneğini kaldırın. Dil ZIP'leri [elle kurulum](docs/usage.tr.md#elle-kurulum) içindir ve kurulum betiklerini içermez.
 
-## Beceriler
+[Projeye özel kurulum](docs/usage.tr.md#bash-veya-powershell) · [Yerel Codex eklentisi](docs/usage.tr.md#codex-eklentisi) · [v1’den geçiş](docs/usage.tr.md#v1den-geçiş) · [Güncelleme ve kaldırma](docs/usage.tr.md#güncelleme-ve-kaldırma)
 
-Tüm proje için [`production-delivery`](locales/tr/skills/production-delivery/SKILL.md) kullanın. Bu beceri projeyi [altı alanda](locales/tr/skills/production-delivery/references/audit-lenses.md) inceler, işleri öncelik sırasına koyar ve değişiklikten önce kapsamı onayınıza sunar. Son rapor, yayın kararını ve geri alma adımlarını içerir.
-
-Belirli bir iş için ilgili uzmanı seçin.
-
-| Uzman | Neyi inceler? |
-| --- | --- |
-| [`security-audit`](locales/tr/skills/security-audit/SKILL.md) | Denetleme yetkiniz olan uygulamanın giriş noktalarını listeler. Her bulgu için kanıt, etki ve güven düzeyini belirtir. |
-| [`backend-engineering`](locales/tr/skills/backend-engineering/SKILL.md) | Server Action, webhook ve zamanlanmış görevlerde yetkileri, yeniden denemeleri ve serverless çalışma sınırlarını denetler. |
-| [`database-api-design`](locales/tr/skills/database-api-design/SKILL.md) | Eski istemcileri ve veritabanı kilitlerini hesaba katarak şema veya API değişikliklerini aşamalı planlar. |
-| [`frontend-engineering`](locales/tr/skills/frontend-engineering/SKILL.md) | Arayüz durumlarını, klavyeyle kullanımı, erişilebilirliği ve App Router davranışlarını inceler. |
-| [`testing-qa`](locales/tr/skills/testing-qa/SKILL.md) | Testleri riske göre sıralar ve hangi rolün hangi işlemi yapabileceğini gösteren bir yetki matrisi hazırlar. |
-| [`deployment-readiness`](locales/tr/skills/deployment-readiness/SKILL.md) | Ortam değişkeni adlarını listeler, yayın kontrol listesini ve temel işlev testlerini hazırlar. |
+</details>
 
 ## Kullanım
 
-İşi anlatın veya beceriyi doğrudan seçin. Örneğin `database-api-design` ile `users.fullname` sütununun adını eski istemcileri bozmadan nasıl değiştirebileceğinizi sorun.
+**İncelemek istediğiniz uygulamanın klasörünü açın.** Claude Code veya Codex'te yeni bir sohbet başlatın. Aşağıdaki isteği yapıştırın. İlk iki satırı kendi uygulamanızdaki bir işleme göre uyarlayabilirsiniz.
 
-| Kurulum | Doğrudan çağrı |
+```text
+production-delivery ile bu projedeki sipariş verme sürecini incele.
+Kullanıcı düğmeye bastıktan sonra sipariş kaydedilene kadar ne oluyor?
+Yayını engelleyen sorunları önce yaz. Her bulgu için dosya ve satır göster.
+Çalıştırdığın testleri ve doğrulayamadığın noktaları ayrı listele.
+Dosyaları değiştirme. Düzeltme planını sun ve onayımı bekle.
+```
+
+**Yanıtta ne aramalısınız?** [İnceleme raporunda](locales/tr/skills/production-delivery/references/templates.md#denetim-raporu-ve-yol-haritası) hangi akışın etkilendiği, sorunun kanıtı ve ilk düzeltme önerisi yer almalı. Planı inceleyip kapsamı seçtikten sonra örneğin “Yalnızca ilk maddeyi düzelt, ilgili testi çalıştır ve sonucu göster. Yayına alma.” diyebilirsiniz.
+
+### Bir beceriyi doğrudan çağırın
+
+| Kurulum | İsteğin başına yazın |
 | --- | --- |
-| Claude Code eklentisi | `/coding-orchestra-tr:production-delivery` |
+| Claude Code Türkçe eklentisi | `/coding-orchestra-tr:production-delivery` |
 | Claude Code betiği veya elle kurulum | `/production-delivery` |
 | Codex | `$production-delivery` veya `/skills` listesinden seçim |
 
+Başka bir beceri için komuttaki `production-delivery` adını değiştirin. Örneğin `database-api-design` ile “Eski uygulamalar çalışmaya devam ederken `users.fullname` alanını nasıl yeniden adlandırabiliriz?” diye sorabilirsiniz.
+
+**Daha fazla bilgi** · [Kullanım kılavuzu](docs/usage.tr.md) · [İade örneği](#yayın-öncesi-değişikliği-inceleyin) · [Mimari](#mimari) · [Testler](#testler) · [Dağıtım](#dağıtım) · [Sonuçlar](#sonuçlar) · [CHANGELOG](#changelog)
+
 ### Depodaki örneği deneyin
 
-Depo kökünde Node.js 18 veya üzeriyle bu çevrimdışı kontrolü çalıştırın. Araç kaynak kodu ve örnek dosyaları okur, yalnızca değişken adlarını raporlar.
+Bu isteğe bağlı örnek için terminalde **Coding Orchestra klasörüne** geçin. Yalnızca eklentiyi kurduysanız [deponun kaynak kodunu indirin](#codex). Aşağıdaki kontrol Node.js 18 veya üzeriyle çevrimdışı çalışır. Araç örnek uygulamanın kullandığı ortam değişkenlerinin adlarını raporlar.
 
 ```bash
 node skills/deployment-readiness/scripts/env-inventory.mjs evals/fixtures/leaky-shop
@@ -128,6 +157,8 @@ node skills/deployment-readiness/scripts/smoke.mjs http://127.0.0.1:3000 login a
 </p>
 
 #### İki commit’i karşılaştırın
+
+Bu örnek için Coding Orchestra'yı Git ile klonlayın. Komut, Git geçmişindeki `v2.0.0` ve `v2.0.1` etiketlerini kullanır. ZIP dosyalarında Git geçmişi bulunmaz.
 
 Tek bir dalın değerlendirilmesini isteyin veya iki commit’i yerel olarak karşılaştırın. [Değişiklik inceleme aracı](locales/tr/skills/production-delivery/references/change-review.md) olası istemcileri, bağımlılıkları, testleri ve ilgili uzmanları listeler. Varsayılan çıktı Markdown’dır. Raporu başka bir oturuma aktarmak için `--json`, mevcut kanıtların değişip değişmediğini kontrol etmek için `--previous report.json` kullanın. Özellikle dinamik adreslerde ve dış istemcilerde eşleşmeleri ayrıca doğrulayın.
 

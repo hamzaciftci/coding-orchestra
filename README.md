@@ -15,94 +15,123 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6E56CF" alt="MIT license"></a>
 </p>
 
-**Coding Orchestra** gives [Claude Code](https://claude.com/product/claude-code) and [Codex](https://openai.com/codex/) seven local [Agent Skills](https://agentskills.io/home) for Next.js and serverless projects. Ask for a release review to see which issues block shipping, where they occur in your code and what to fix first.
+**Your app works. Is it ready to ship?** Coding Orchestra helps you use [Claude Code](https://claude.com/product/claude-code) or [Codex](https://openai.com/codex/) to find out what could break, what to fix first and how to test the fix.
+
+The package includes seven [Agent Skills](https://agentskills.io/home) designed for Next.js and serverless web apps. A skill is a guide your coding assistant follows to review a specific part of your project. Your assistant can also run the included scripts to check its findings.
 
 <p align="center">
-  <a href="docs/usage.md"><strong>User guide</strong></a> ·
-  <a href="docs/architecture.md"><strong>Technical guide</strong></a> ·
-  <a href="https://github.com/hamzaciftci/coding-orchestra/releases/latest"><strong>Download</strong></a>
+  <a href="#the-skills"><strong>Skills</strong></a> ·
+  <a href="#quick-start"><strong>Install</strong></a> ·
+  <a href="#usage"><strong>First review</strong></a> ·
+  <a href="docs/examples/refunds.md"><strong>Sample report</strong></a>
 </p>
 
-<p align="center">
-  <a href="#quick-start">Quick&nbsp;start</a> · <a href="#the-skills">Skills</a> · <a href="#usage">Usage</a> · <a href="#review-a-change-before-release">Refund&nbsp;example</a> · <a href="#architecture">Architecture</a> · <a href="#tests">Tests</a> · <a href="#distribution">Distribution</a> · <a href="#results">Results</a> · <a href="#changelog">CHANGELOG</a>
-</p>
+## What you get
+
+- **A place to start.** When you take over an unfinished project, you get a list of missing pieces, ranked by which ones could block a release.
+- **A clearer picture of what a change affects.** For example, you can check whether a change to your order system would break older versions of your app.
+- **Evidence for your decision.** Ask your assistant to point to the file and line behind each finding, list the tests it ran and flag anything it couldn't verify.
+
+> **Sample decision — Can we enable partial refunds?**
+>
+> Keep them disabled for now. The server reports success, but an older version of the app can't read the new order status. Enable partial refunds once the affected apps can read the status and the release checks pass. [Read the sample report.](docs/examples/refunds.md)
+
+## The skills
+
+Think of the skills as roles on a software team. **One coordinator and six specialists** work within your coding assistant. You only need one assistant to use all seven.
+
+| Skill | Team role | How it helps you |
+| --- | --- | --- |
+| 🎻 [`production-delivery`](skills/production-delivery/SKILL.md) | Tech lead | Reviews the whole project, prioritizes fixes and asks for your approval before editing. |
+| 🛡️ [`security-audit`](skills/security-audit/SKILL.md) | Security specialist | Reviews who can access which data in an app you're authorized to assess and documents risks with evidence. |
+| ⚙️ [`backend-engineering`](skills/backend-engineering/SKILL.md) | Backend developer | Checks server behavior, such as what happens if the same payment notification arrives twice. |
+| 🗄️ [`database-api-design`](skills/database-api-design/SKILL.md) | Database architect | Plans database and API changes in stages so older versions of your app can keep working. |
+| 🎨 [`frontend-engineering`](skills/frontend-engineering/SKILL.md) | Frontend developer | Reviews loading states, error recovery and how the interface works with a keyboard. |
+| 🧪 [`testing-qa`](skills/testing-qa/SKILL.md) | QA engineer | Identifies the riskiest user actions and designs tests for different user roles. |
+| 🚀 [`deployment-readiness`](skills/deployment-readiness/SKILL.md) | DevOps engineer | Identifies release blockers, checks to run after deployment and steps to roll back if needed. |
+
+If you're unsure where to start, use `production-delivery` to [review all six areas](skills/production-delivery/references/audit-lenses.md). For a specific question, call one specialist directly.
 
 ## Quick start
 
-**See a review first** · [Can we release partial refunds?](docs/examples/refunds.md) An older client can receive a successful response and still fail to read the order status.
-
-Choose one method and one language per destination. The [installation guide](docs/usage.md#install) covers project scope, offline copies, [updates](docs/usage.md#update-or-remove) and [migration from v1](docs/usage.md#upgrading-from-v1).
+Choose your coding assistant below. Use **one installation method and one language** per destination. These commands install the English skills. [Turkish instructions](README.tr.md#hızlı-başlangıç) are also available.
 
 ### Claude Code plugin
 
-Run these commands in Claude Code.
+Open Claude Code and run these commands **inside Claude Code**, one at a time. The first adds the marketplace. The second installs the English plugin.
 
 ```text
 /plugin marketplace add hamzaciftci/coding-orchestra
 /plugin install coding-orchestra@coding-orchestra
 ```
 
+Choose the installation scope when prompted. If the plugin doesn't appear, run `/reload-plugins` or start a fresh session. Then [run your first review](#usage).
+
 ### Codex
 
-Install the [local Codex plugin](docs/usage.md#codex-plugin) or use the scripts below. For a direct install, clone the source and enter the repository.
+**1. Download the package.** If you have Git, run these commands in a terminal. Without Git, extract **Source code (zip)** from the [latest release](https://github.com/hamzaciftci/coding-orchestra/releases/latest) and open a terminal in the folder containing `install.sh` and `install.ps1`.
 
 ```bash
 git clone https://github.com/hamzaciftci/coding-orchestra.git
 cd coding-orchestra
 ```
 
-**Bash** · Preview the destination with the first command. Run the second to install.
+**2. Choose the commands for your terminal.** Run just the first line to preview the destination without writing files. Check that the path points to `.agents/skills` in your home directory. On Windows the path ends in `\.agents\skills`. Run the second line to install.
 
-```bash
-./install.sh --agent codex --dry-run
-./install.sh --agent codex
-```
-
-**Windows PowerShell 5.1+** · Preview first, then install.
+**Windows · PowerShell 5.1 or later**
 
 ```powershell
 ./install.ps1 -Agent codex -DryRun
 ./install.ps1 -Agent codex
 ```
 
-Use `all` in place of `codex` to install for both agents. English is the default. For Turkish, use `--tr` or `-Tr`, or choose the `coding-orchestra-tr@coding-orchestra` plugin. The default Codex destination is `~/.agents/skills/`.
+**macOS, Linux or Git Bash**
 
-### Your first review
+```bash
+./install.sh --agent codex --dry-run
+./install.sh --agent codex
+```
 
-Open your application in a fresh agent session and try this request.
+**3. Check the installation.** Start a new Codex session in your own project. Open `/skills` and look for `production-delivery`. If it's missing, see [troubleshooting](docs/usage.md#troubleshooting).
 
-> We're releasing checkout on Friday. Review the flow from the buy button to the order record. List release blockers with file and line references, note any checks you couldn't run, and wait for approval before editing.
+<details>
+<summary>Other installation options, updates and removal</summary>
 
-Compare the response with the [audit and roadmap template](skills/production-delivery/references/templates.md#audit-report-and-roadmap).
+To install for both assistants with the scripts, replace `codex` with `all`. English is the default. For Turkish, add `--tr` or `-Tr`. The language ZIPs are for [manual installation](docs/usage.md#manual-installation) and omit the installers.
 
-## The skills
+[Project installation](docs/usage.md#bash-or-powershell) · [Local Codex plugin](docs/usage.md#codex-plugin) · [Upgrade from v1](docs/usage.md#upgrading-from-v1) · [Update or remove](docs/usage.md#update-or-remove)
 
-Use [`production-delivery`](skills/production-delivery/SKILL.md) for a whole project. It reviews [six areas](skills/production-delivery/references/audit-lenses.md), ranks the work and asks for scope approval before edits. The final review includes a release decision and rollback steps.
-
-For a focused task, choose one specialist.
-
-| Specialist | What it checks |
-| --- | --- |
-| [`security-audit`](skills/security-audit/SKILL.md) | Maps entry points in an authorized application and reports evidence, impact and confidence for each finding. |
-| [`backend-engineering`](skills/backend-engineering/SKILL.md) | Checks permissions, retries and serverless limits for Server Actions, webhooks and jobs. |
-| [`database-api-design`](skills/database-api-design/SKILL.md) | Plans staged schema or API changes around older clients and database locks. |
-| [`frontend-engineering`](skills/frontend-engineering/SKILL.md) | Reviews UI states, keyboard access, accessibility and App Router behavior. |
-| [`testing-qa`](skills/testing-qa/SKILL.md) | Prioritizes tests by risk and maps which roles can perform each action. |
-| [`deployment-readiness`](skills/deployment-readiness/SKILL.md) | Lists environment variable names and prepares a release checklist and smoke checks. |
+</details>
 
 ## Usage
 
-Describe a task or choose a skill directly. For example, ask `database-api-design` how to rename `users.fullname` without breaking older clients.
+**Open the folder of the app you want to review.** Start a new chat in Claude Code or Codex and paste this request. Adapt the first two lines to a task your users perform.
 
-| Installation | Explicit invocation |
+```text
+Use production-delivery to review the process of placing an order in this project.
+What happens between clicking the button and saving the order?
+List release blockers first. Give a file and line number for each finding.
+Separate the tests you ran from anything you couldn't verify.
+Leave the files unchanged. Show me a plan and wait for my approval.
+```
+
+**What should you look for?** The [review report](skills/production-delivery/references/templates.md#audit-report-and-roadmap) should identify the affected flow, show evidence of the problem and recommend a first fix. Once you've reviewed the plan and chosen the scope, try “Fix only the first item, run the relevant test and show me the result. Do not deploy.”
+
+### Call a skill directly
+
+| Installation | Start your request with |
 | --- | --- |
-| Claude Code plugin | `/coding-orchestra:production-delivery` |
+| Claude Code English plugin | `/coding-orchestra:production-delivery` |
 | Claude Code installer or manual copy | `/production-delivery` |
 | Codex | `$production-delivery` or select it from `/skills` |
 
+Replace `production-delivery` with the name of another skill to focus the review. For example, ask `database-api-design` “How can we rename `users.fullname` while keeping older versions of the app working?”
+
+**Explore further** · [User guide](docs/usage.md) · [Refund example](#review-a-change-before-release) · [Architecture](#architecture) · [Tests](#tests) · [Distribution](#distribution) · [Results](#results) · [CHANGELOG](#changelog)
+
 ### Try the included example
 
-From the repository root, run this offline check with Node.js 18 or later. The helper reads source and example files and reports names only.
+For this optional example, switch to the **Coding Orchestra folder** in your terminal. If you only installed the plugin, [download the source](#codex) first. This offline check uses Node.js 18 or later and lists the names of environment variables the sample app uses.
 
 ```bash
 node skills/deployment-readiness/scripts/env-inventory.mjs evals/fixtures/leaky-shop
@@ -128,6 +157,8 @@ The [sample review](docs/examples/refunds.md) recommends keeping the new status 
 </p>
 
 #### Compare two commits
+
+This example requires a Git clone of Coding Orchestra with the `v2.0.0` and `v2.0.1` tags. ZIP downloads omit the Git history.
 
 Ask for a review of one branch or compare two commits locally. The [change review helper](skills/production-delivery/references/change-review.md) maps likely clients, dependencies, tests and relevant specialists. It prints Markdown by default. Use `--json` for a handoff, then `--previous report.json` to flag changed evidence. Static matches need review, especially for generated routes and remote consumers.
 
