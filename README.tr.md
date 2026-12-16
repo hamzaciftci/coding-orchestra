@@ -9,21 +9,23 @@
 <p align="center">
   <a href="https://github.com/hamzaciftci/coding-orchestra/actions/workflows/validate.yml"><img src="https://github.com/hamzaciftci/coding-orchestra/actions/workflows/validate.yml/badge.svg?branch=main" alt="Ana dal doğrulaması"></a>
   <a href="https://github.com/hamzaciftci/coding-orchestra/releases/latest"><img src="https://img.shields.io/github/v/release/hamzaciftci/coding-orchestra?label=version&amp;color=6E56CF" alt="Yayımlanan son sürüm"></a>
+  <a href="locales/tr/skills/deployment-readiness/scripts/"><img src="https://img.shields.io/badge/Node.js-18%2B-397649" alt="Yardımcı araçlar için Node.js 18 ve üzeri"></a>
   <a href="https://github.com/hamzaciftci/coding-orchestra/releases"><img src="https://img.shields.io/github/release-date/hamzaciftci/coding-orchestra?label=published&amp;color=397649" alt="Son sürümün yayın tarihi"></a>
   <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/format-Agent%20Skills-A74629" alt="Agent Skills"></a>
-  <a href="locales/tr/skills/deployment-readiness/scripts/"><img src="https://img.shields.io/badge/Node.js-18%2B-397649" alt="Yardımcı araçlar için Node.js 18 ve üzeri"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6E56CF" alt="MIT lisansı"></a>
 </p>
 
 **Coding Orchestra**, Next.js ve serverless projeleri için [Agent Skills](https://agentskills.io/home) biçiminde yedi beceri sunar. Bunları [Claude Code](https://claude.com/product/claude-code) ve [Codex](https://openai.com/codex/) ile yerel projenizde kullanabilirsiniz. Yayın incelemesi istediğinizde ajan, yayını engelleyen sorunları kodda gösterir ve hangi düzeltmelere öncelik vermeniz gerektiğini açıklar.
 
 <p align="center">
-  <a href="docs/usage.tr.md"><strong>Kullanım kılavuzu</strong></a> ·
+  <a href="docs/usage.tr.md"><strong>Kılavuz</strong></a> ·
   <a href="docs/architecture.tr.md"><strong>Teknik rehber</strong></a> ·
   <a href="https://github.com/hamzaciftci/coding-orchestra/releases/latest"><strong>Son sürümü indir</strong></a>
 </p>
 
-[Hızlı başlangıç](#hızlı-başlangıç) · [Beceriler](#beceriler) · [Kullanım](#kullanım) · [İade örneği](#yayın-öncesi-değişikliği-inceleyin) · [Mimari](#mimari) · [Testler](#testler) · [Dağıtım](#dağıtım) · [Sonuçlar](#sonuçlar) · [CHANGELOG](#changelog)
+<p align="center">
+  <a href="#hızlı-başlangıç">Hızlı&nbsp;başlangıç</a> · <a href="#beceriler">Beceriler</a> · <a href="#kullanım">Kullanım</a> · <a href="#yayın-öncesi-değişikliği-inceleyin">İade&nbsp;örneği</a> · <a href="#mimari">Mimari</a> · <a href="#testler">Testler</a> · <a href="#dağıtım">Dağıtım</a> · <a href="#sonuçlar">Sonuçlar</a> · <a href="#changelog">CHANGELOG</a>
+</p>
 
 ## Hızlı başlangıç
 

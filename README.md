@@ -9,9 +9,9 @@
 <p align="center">
   <a href="https://github.com/hamzaciftci/coding-orchestra/actions/workflows/validate.yml"><img src="https://github.com/hamzaciftci/coding-orchestra/actions/workflows/validate.yml/badge.svg?branch=main" alt="Validation on main"></a>
   <a href="https://github.com/hamzaciftci/coding-orchestra/releases/latest"><img src="https://img.shields.io/github/v/release/hamzaciftci/coding-orchestra?label=version&amp;color=6E56CF" alt="Latest published version"></a>
+  <a href="skills/deployment-readiness/scripts/"><img src="https://img.shields.io/badge/Node.js-18%2B-397649" alt="Node.js 18+ for helpers"></a>
   <a href="https://github.com/hamzaciftci/coding-orchestra/releases"><img src="https://img.shields.io/github/release-date/hamzaciftci/coding-orchestra?label=published&amp;color=397649" alt="Latest release date"></a>
   <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/format-Agent%20Skills-A74629" alt="Agent Skills"></a>
-  <a href="skills/deployment-readiness/scripts/"><img src="https://img.shields.io/badge/Node.js-18%2B-397649" alt="Node.js 18+ for helpers"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6E56CF" alt="MIT license"></a>
 </p>
 
@@ -20,10 +20,12 @@
 <p align="center">
   <a href="docs/usage.md"><strong>User guide</strong></a> ·
   <a href="docs/architecture.md"><strong>Technical guide</strong></a> ·
-  <a href="https://github.com/hamzaciftci/coding-orchestra/releases/latest"><strong>Download latest release</strong></a>
+  <a href="https://github.com/hamzaciftci/coding-orchestra/releases/latest"><strong>Download</strong></a>
 </p>
 
-[Quick start](#quick-start) · [Skills](#the-skills) · [Usage](#usage) · [Refund example](#review-a-change-before-release) · [Architecture](#architecture) · [Tests](#tests) · [Distribution](#distribution) · [Results](#results) · [CHANGELOG](#changelog)
+<p align="center">
+  <a href="#quick-start">Quick&nbsp;start</a> · <a href="#the-skills">Skills</a> · <a href="#usage">Usage</a> · <a href="#review-a-change-before-release">Refund&nbsp;example</a> · <a href="#architecture">Architecture</a> · <a href="#tests">Tests</a> · <a href="#distribution">Distribution</a> · <a href="#results">Results</a> · <a href="#changelog">CHANGELOG</a>
+</p>
 
 ## Quick start
 
