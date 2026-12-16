@@ -93,6 +93,24 @@ node skills/deployment-readiness/scripts/env-inventory.mjs path/to/project
 node skills/deployment-readiness/scripts/smoke.mjs https://staging.example.com / /login /api/health
 ```
 
+### Yayın öncesi değişikliği inceleyin
+
+Tek bir dalın değerlendirilmesini isteyin veya iki commit'i yerel olarak karşılaştırın. [Değişiklik inceleme aracı](locales/tr/skills/production-delivery/SKILL.md) olası istemcileri, bağımlılıkları, testleri ve ilgili uzmanları listeler. Varsayılan çıktı Markdown'dır. Devam kaydı için `--json`, mevcut kanıtların değişip değişmediğini kontrol etmek için `--previous report.json` kullanın. Özellikle dinamik adreslerde ve dış istemcilerde eşleşmeleri ayrıca doğrulayın.
+
+```bash
+node skills/production-delivery/scripts/delivery.mjs . --base v2.0.0 --head v2.0.1
+```
+
+Kısmi iade örneğini bu repoda çevrimdışı deneyin. İlk karşılaştırmanın **1 ile çıkması beklenir**. Eski istemci `partially_refunded` değerini okuyamaz ve yeni zorunlu para birimini göndermez. İkinci karşılaştırmanın **0 ile çıkması beklenir**. Eski durumlar korunur ve isteğe bağlı tutar alanı eklenir. Yeni durumu göndermeden önce istemcileri güncelleyin.
+
+```bash
+node skills/database-api-design/scripts/compare-contracts.mjs evals/fixtures/order-contract/old.json evals/fixtures/order-contract/next.json
+node skills/database-api-design/scripts/compare-contracts.mjs evals/fixtures/order-contract/old.json evals/fixtures/order-contract/compatible.json
+node --test evals/tests/orders.test.mjs
+```
+
+Testler tekrarlanan, geciken ve kesintiye uğrayan olayları yerelde canlandırır. Ödeme gönderilmez. Playwright ve Chromium kuruluysa `node evals/fixtures/order-ui/check.mjs` ile dört form durumunu 360 ve 1440 pikselde sınayın. Yayından önce yetkili bir ortamda [sağlık yanıtının](locales/tr/skills/deployment-readiness/SKILL.md) içerik türünü ve beklenen alanlarını doğrulayın. Örneklerin geçmesi tek başına yayın için yeterli kanıt sağlamaz.
+
 ---
 
 ## Anthropic ve OpenAI önerilerine göre tasarlandı

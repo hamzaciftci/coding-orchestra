@@ -4,7 +4,7 @@ description: PostgreSQL şemalarını (Prisma, Supabase, SQL migration'ları) ve
 license: MIT
 compatibility: Prisma ya da Supabase migration'ları kullanan PostgreSQL için yazılmıştır. Uyumluluk kuralları her ilişkisel veritabanı ve HTTP API için geçerlidir.
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
   source: coding-orchestra
 ---
 

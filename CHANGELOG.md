@@ -3,6 +3,18 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.1.0] — 2026-12-16
+
+### Added
+- Review a Git range or working tree, identify likely clients and tests, and carry findings between sessions with content hashes. Evidence that changes needs verification again.
+- Compare simple request and response contracts from an older client's perspective. Try compatible and breaking examples alongside local refund replay tests.
+- Check expected health response types and JSON fields. Status-only checks still work.
+- Report eight UI states across two viewport widths. The optional Playwright demo exercises keyboard focus and input recovery without contacting a payment provider.
+
+### Changed
+- Smoke checks reject cross-origin targets and unexpected external redirects. Run an explicit check for each authorized origin.
+- Installers recognize unmodified v2.0.1 skill folders.
+
 ## [2.0.1] — 2026-12-16
 
 ### Fixed

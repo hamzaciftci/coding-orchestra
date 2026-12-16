@@ -4,7 +4,7 @@ description: Production'daki web uygulamalarında gerçekten bozulan şeylere od
 license: MIT
 compatibility: Örnekler Vitest ya da Jest ve Playwright ile test edilen bir TypeScript web uygulaması varsayar. Risk öncelikli yaklaşım her stack için geçerlidir.
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
   source: coding-orchestra
 ---
 
