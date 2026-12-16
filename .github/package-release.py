@@ -19,7 +19,10 @@ def git(*args):
 
 def package(source, prefix, language, version, folder):
     name = "coding-orchestra" + ("-tr" if language == "tr" else "")
-    files = {"LICENSE": source.read("LICENSE")}
+    guide = source.read(f"docs/archives/{language}.md")
+    if len(guide.decode("utf-8").split()) < 40:
+        raise ValueError(f"Incomplete {language} archive guide")
+    files = {"LICENSE": source.read("LICENSE"), "README.md": guide}
     for entry in source.infolist():
         if entry.is_dir() or not entry.filename.startswith(prefix):
             continue
