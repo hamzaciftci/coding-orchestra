@@ -4,7 +4,7 @@ description: Coordinates a production-readiness audit, prioritized roadmap, veri
 license: MIT
 compatibility: Works on its own or with the six specialist skills. The optional change and evidence report uses Git and Node.js 18+.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   source: coding-orchestra
 ---
 

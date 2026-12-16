@@ -4,7 +4,7 @@ description: Bir web projesinin yayına hazır olup olmadığını kontrol eder 
 license: MIT
 compatibility: Yardımcı script'ler Node.js 18+ gerektirir. Platform notları Vercel üzerinde PostgreSQL (Supabase, Prisma) kullanan Next.js için yazılmıştır; yöntem diğer serverless ortamlar için de geçerlidir.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   source: coding-orchestra
 ---
 

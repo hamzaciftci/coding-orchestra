@@ -4,7 +4,7 @@ description: Audits a web application the user owns for exploitable vulnerabilit
 license: MIT
 compatibility: The helper script needs Node.js 18+. Written for Next.js and Node web apps; the method carries over to other stacks.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   source: coding-orchestra
 ---
 

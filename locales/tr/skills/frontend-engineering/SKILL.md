@@ -4,7 +4,7 @@ description: React, Next.js App Router ve Tailwind arayüzlerini profesyonel sev
 license: MIT
 compatibility: Next.js App Router ve Tailwind CSS kullanan React için yazılmıştır. Kalite çıtası ve cila incelemesi her component framework'ü için geçerlidir.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   source: coding-orchestra
 ---
 

@@ -4,7 +4,7 @@ description: Designs and changes PostgreSQL schemas (Prisma, Supabase, SQL migra
 license: MIT
 compatibility: Written for PostgreSQL with Prisma or Supabase migrations. The compatibility rules apply to any relational database and HTTP API.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   source: coding-orchestra
 ---
 

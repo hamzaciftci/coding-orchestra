@@ -4,7 +4,7 @@ description: Kullanıcının sahibi olduğu bir web uygulamasını istismar edil
 license: MIT
 compatibility: Yardımcı script Node.js 18+ gerektirir. Next.js ve Node web uygulamaları için yazılmıştır; yöntem diğer stack'lere de uygulanır.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   source: coding-orchestra
 ---
 

@@ -4,7 +4,7 @@ description: Next.js ve Node serverless uygulamalarında sunucu tarafı kodu pro
 license: MIT
 compatibility: Next.js (App Router) ve serverless ortamlarda çalışan Node ile, Prisma veya Supabase üzerinden PostgreSQL için yazılmıştır. Sorular her backend için geçerlidir.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   source: coding-orchestra
 ---
 

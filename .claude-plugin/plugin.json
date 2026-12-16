@@ -1,6 +1,6 @@
 {
   "name": "coding-orchestra",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Seven Agent Skills for taking Next.js / serverless web apps to production: security audit, backend, database and API design, frontend, testing, deployment readiness and an end-to-end delivery orchestrator.",
   "author": {
     "name": "Hamza Çiftçi",
