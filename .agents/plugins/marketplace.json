@@ -1,0 +1,32 @@
+{
+  "name": "coding-orchestra",
+  "interface": {
+    "displayName": "Coding Orchestra"
+  },
+  "plugins": [
+    {
+      "name": "coding-orchestra",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "coding-orchestra-tr",
+      "source": {
+        "source": "local",
+        "path": "./locales/tr"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
