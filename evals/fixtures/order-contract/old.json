@@ -1,0 +1,11 @@
+{
+  "unknownResponseFields": "ignore",
+  "request": {
+    "orderId": { "type": "string", "required": true },
+    "language": { "type": "string", "required": false, "enum": ["en", "tr"] }
+  },
+  "response": {
+    "orderId": { "type": "string", "required": true },
+    "status": { "type": "string", "required": true, "enum": ["paid", "refunded"] }
+  }
+}

@@ -43,7 +43,7 @@ Migration dosyasını yazıp göstermek her zaman serbesttir. Uygulamak kullanı
 
 ## API sözleşmeleri
 
-Yayınlanmış bir response ya da request biçimini, başka kodun ona göre derlendiği bir şey olarak ele al. Ekleme niteliğindeki opsiyonel değişiklikler güvenlidir; geri kalan her şey bir geçiş (eskisinin yanında yeni alan ya da yeni bir versiyon) ve önce tüketicilerin aranmasını gerektirir. Yarın bir tabloya eklenen kolon bugün yazılmış bir endpoint'ten sızmasın diye açıkça seçilmiş alanları döndür.
+Eski istekleri yeni sunucuda, yeni yanıtları eski istemcilerde kontrol et. Döndüreceğin alanları açıkça seç. İsteğe bağlı bir yanıt alanı bile katı bir istemciyi bozabilir. Alan değişikliğinde [uyumluluk rehberini](references/contract-compatibility.md) oku ve bu skill dizininde `node scripts/compare-contracts.mjs old.json next.json` çalıştır. Belirsiz davranışları sürümden önce gerçek bir istemciyle doğrula.
 
 ## Raporlama
 

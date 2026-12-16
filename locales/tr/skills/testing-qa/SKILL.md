@@ -27,6 +27,7 @@ Ardından projenin mevcut test runner'ını, düzenini, factory'lerini ve konvan
 - **Matris olarak yetkilendirme.** Korumalı her işlem için: anonim, sahip, aynı role sahip başka bir kullanıcı ve bir admin. "Başka kullanıcı" durumu IDOR'u bulan durumdur ve çoğu suite'te eksik olan da odur.
 - **Girdinin reddi.** Bilinmeyen alanlar yazılmaz (mass assignment), geçersiz biçimler belgelenen hatayı döndürür ve limitler tutar.
 - **Para ve tekrarlar.** Hatalı imzalı bir webhook reddedilir, iki kez teslim edilen aynı event tek bir etki yaratır, eşzamanlı istekler bakiyeyi aşamaz.
+- Tekrarlanan ödeme bildirimlerinde ve kısmi iadelerde [olay tekrarı senaryolarıyla](references/refund-regression.md) eşzamanlılık hatalarını ve kesintileri canlı hizmet kullanmadan yeniden üret.
 - **Uçtan uca kritik akış**, gerçek bir tarayıcıda, bir kez.
 - **Düzeltilen her bug için bir regresyon testi**, düzeltmeden önce kalacak şekilde yazılmış.
 

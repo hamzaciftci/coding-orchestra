@@ -1,0 +1,13 @@
+{
+  "unknownResponseFields": "ignore",
+  "request": {
+    "orderId": { "type": "string", "required": true },
+    "language": { "type": "string", "required": true, "enum": ["en", "tr"] },
+    "currency": { "type": "string", "required": true }
+  },
+  "response": {
+    "id": { "type": "string", "required": true, "renamedFrom": "orderId" },
+    "status": { "type": "string", "required": true, "enum": ["paid", "partially_refunded", "refunded"] },
+    "refundedAmount": { "type": "integer", "required": false }
+  }
+}

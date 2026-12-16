@@ -27,6 +27,7 @@ The short version of what to cover first:
 - **Authorization as a matrix.** For each protected operation: anonymous, the owner, another user of the same role, and an admin. The "another user" case is the one that finds IDOR and is the one most suites lack.
 - **Input rejection.** Unknown fields are not written (mass assignment), invalid shapes return the documented error, and limits hold.
 - **Money and repeats.** A webhook with a bad signature is rejected, the same event delivered twice has one effect, concurrent requests cannot overspend.
+- For payment retries and partial refunds, use [the event replay cases](references/refund-regression.md) to reproduce races and interruptions without live services.
 - **The critical flow end to end**, in a real browser, once.
 - **A regression test for every bug fixed**, written to fail before the fix.
 

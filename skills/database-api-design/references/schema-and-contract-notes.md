@@ -71,7 +71,7 @@ For money, permissions and destructive admin actions, an append-only table recor
 
 | Change | Existing clients |
 |---|---|
-| Add an optional response field | Safe |
+| Add an optional response field | Verify that every old reader ignores unknown fields |
 | Add an optional request field with a default | Safe |
 | Add a required request field | Breaks |
 | Remove or rename a field | Breaks |
