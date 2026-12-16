@@ -48,3 +48,9 @@ jobs:
         run: |
           node evals/context-cost.mjs --lang en >> "$GITHUB_STEP_SUMMARY"
           node evals/context-cost.mjs --lang tr >> "$GITHUB_STEP_SUMMARY"
+      - name: Build and check both plugin archives
+        if: runner.os == 'Linux'
+        run: |
+          python3 .github/package-release.py HEAD "$RUNNER_TEMP/orchestra-packages"
+          cd "$RUNNER_TEMP/orchestra-packages"
+          sha256sum -c SHA256SUMS
