@@ -21,7 +21,7 @@ jobs:
         include:
           - { os: ubuntu-latest, node: 22 }
           - { os: windows-latest, node: 24 }
-          - { os: macos-latest, node: 26 }
+          - { os: macos-15-intel, node: 26 }
     defaults:
       run:
         shell: bash
