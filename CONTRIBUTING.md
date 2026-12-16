@@ -1,6 +1,12 @@
 # Contributing to Coding Orchestra
 
-Thanks for wanting to make this better. 🎻
+Start with the [architecture guide](docs/architecture.md) or [usage guide](docs/usage.md). For a suspected vulnerability, follow the [security policy](SECURITY.md) before opening a public report.
+
+## Documentation changes
+
+Update both [English](README.md) and [Turkish](README.tr.md) instructions in the same pull request. Keep commands, file paths and release claims aligned. Test examples on the bundled fixtures or in a disposable directory. For installation examples, check the destination with `--dry-run` or `-DryRun` first.
+
+Preview relative links, heading anchors and diagrams on GitHub. Keep the [banner](assets/banner.svg) self-contained at 1200 × 320 and check its alternative text in both languages.
 
 ## What makes a good contribution
 
@@ -34,7 +40,7 @@ description: What the skill does, in the third person. Use when <the situations 
 license: MIT
 compatibility: Requirements and the stack it is written for.
 metadata:
-  version: "2.0.0"
+  version: "2.2.0"          # example, match the current plugin manifests
   source: coding-orchestra
 ---
 ```
@@ -42,8 +48,8 @@ metadata:
 Rules the validator enforces:
 
 - Only specification fields in frontmatter. No tool-specific keys (`allowed-tools` aside), so every agent can load the file.
-- `description` under 1024 characters, saying both what and when.
-- `SKILL.md` body under 120 lines; reference files under 200 lines, with a contents section past 100.
+- `description` up to 1024 characters, saying both what and when.
+- `SKILL.md` body up to 120 lines and 2,000 estimated tokens. Reference files allow up to 200 lines, with a contents section past 100.
 - Every reference and script is mentioned in `SKILL.md`; reference files do not link to other files.
 - UTF-8 without BOM, LF line endings.
 
@@ -67,8 +73,10 @@ A change to an English skill should come with the matching Turkish change. If yo
 ## Checking your change
 
 ```bash
-node evals/validate.mjs        # must pass
-node evals/context-cost.mjs    # see what your change costs in context
+node evals/validate.mjs
+node --test --test-concurrency=1 evals/tests/*.test.mjs
+node evals/context-cost.mjs --lang en
+node evals/context-cost.mjs --lang tr
 ```
 
 If you changed a description, rerun the trigger test; if you changed `security-audit`, rerun the audit benchmark. Both are described in [`evals/README.md`](evals/README.md). A change that makes a skill longer should come with evidence that it makes results better.
@@ -77,9 +85,10 @@ Scripts must never read or print secret values, write outside a path the user ga
 
 ## Pull requests
 
-1. Fork and branch.
-2. Make the change in both languages and run the validator.
-3. Describe what behaviour the change is meant to produce and how you checked it.
+1. Branch from the latest `main` in a fork or a checkout you can push to. Keep the `v1.1.0` tag for context comparisons.
+2. Make the change in both languages. Run the validator before every commit and the offline suite before requesting review.
+3. Describe the behavior you expect, include the commands and results, and identify anything you could not verify. Use redacted examples.
+4. Review the [Validate workflow](.github/workflows/validate.yml) results for all three operating systems. For release changes, follow the [version checks](docs/architecture.md#from-change-to-release).
 
 ## Release checks
 
