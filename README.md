@@ -40,15 +40,15 @@ The package includes seven [Agent Skills](https://agentskills.io/home) designed 
 
 Think of the skills as roles on a software team. **One coordinator and six specialists** work within your coding assistant. You only need one assistant to use all seven.
 
-| Skill | Team role | How it helps you |
+| Skill | Team role | What it does |
 | --- | --- | --- |
-| 🎻 [`production-delivery`](skills/production-delivery/SKILL.md) | Tech lead | Reviews the whole project, prioritizes fixes and asks for your approval before editing. |
-| 🛡️ [`security-audit`](skills/security-audit/SKILL.md) | Security specialist | Reviews who can access which data in an app you're authorized to assess and documents risks with evidence. |
-| ⚙️ [`backend-engineering`](skills/backend-engineering/SKILL.md) | Backend developer | Checks server behavior, such as what happens if the same payment notification arrives twice. |
-| 🗄️ [`database-api-design`](skills/database-api-design/SKILL.md) | Database architect | Plans database and API changes in stages so older versions of your app can keep working. |
-| 🎨 [`frontend-engineering`](skills/frontend-engineering/SKILL.md) | Frontend developer | Reviews loading states, error recovery and how the interface works with a keyboard. |
-| 🧪 [`testing-qa`](skills/testing-qa/SKILL.md) | QA engineer | Identifies the riskiest user actions and designs tests for different user roles. |
-| 🚀 [`deployment-readiness`](skills/deployment-readiness/SKILL.md) | DevOps engineer | Identifies release blockers, checks to run after deployment and steps to roll back if needed. |
+| 🎻 [`production-delivery`](skills/production-delivery/SKILL.md) | Tech lead | Ranks fixes and asks for approval before edits. |
+| 🛡️ [`security-audit`](skills/security-audit/SKILL.md) | Security specialist | Reviews who can access data and shows evidence of risks. |
+| ⚙️ [`backend-engineering`](skills/backend-engineering/SKILL.md) | Backend developer | Checks what happens if a payment notice arrives twice. |
+| 🗄️ [`database-api-design`](skills/database-api-design/SKILL.md) | Database architect | Plans data and API changes that work with older apps. |
+| 🎨 [`frontend-engineering`](skills/frontend-engineering/SKILL.md) | Frontend developer | Reviews loading, errors and keyboard access. |
+| 🧪 [`testing-qa`](skills/testing-qa/SKILL.md) | QA engineer | Plans tests for critical tasks and user roles. |
+| 🚀 [`deployment-readiness`](skills/deployment-readiness/SKILL.md) | DevOps engineer | Lists release checks and steps to roll back. |
 
 If you're unsure where to start, use `production-delivery` to [review all six areas](skills/production-delivery/references/audit-lenses.md). For a specific question, call one specialist directly.
 

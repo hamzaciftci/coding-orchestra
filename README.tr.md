@@ -40,15 +40,15 @@ Paket, özellikle Next.js ve serverless web uygulamaları için hazırlanmış y
 
 Becerileri bir yazılım ekibindeki roller gibi düşünebilirsiniz. **Bir koordinatör ve altı uzmanlık** aynı kodlama aracında çalışır. Yedi ayrı model kurmanız gerekmez.
 
-| Beceri | Ekipteki karşılığı | Size nasıl yardımcı olur? |
+| Beceri | Ekipteki karşılığı | Görevi |
 | --- | --- | --- |
-| 🎻 [`production-delivery`](locales/tr/skills/production-delivery/SKILL.md) | Teknik lider | Projenin tamamını inceler, işleri önceliklendirir ve değişikliklerden önce onayınızı ister. |
-| 🛡️ [`security-audit`](locales/tr/skills/security-audit/SKILL.md) | Güvenlik uzmanı | Yetkili olduğunuz uygulamada kimlerin hangi verilere erişebildiğini inceler ve riskleri kanıtlarıyla raporlar. |
-| ⚙️ [`backend-engineering`](locales/tr/skills/backend-engineering/SKILL.md) | Backend geliştirici | Sunucu işlemlerini inceler. Örneğin aynı ödeme bildirimi iki kez gelirse ne olacağını kontrol eder. |
-| 🗄️ [`database-api-design`](locales/tr/skills/database-api-design/SKILL.md) | Veritabanı mimarı | Veri ve API değişikliklerini eski uygulama sürümlerini de gözeterek aşamalı planlar. |
-| 🎨 [`frontend-engineering`](locales/tr/skills/frontend-engineering/SKILL.md) | Frontend geliştirici | Ekranın yüklenirken, hata verdiğinde ve klavyeyle kullanıldığında nasıl davrandığını inceler. |
-| 🧪 [`testing-qa`](locales/tr/skills/testing-qa/SKILL.md) | Test mühendisi | En riskli kullanıcı işlemlerini belirler ve farklı kullanıcı rolleri için test senaryoları hazırlar. |
-| 🚀 [`deployment-readiness`](locales/tr/skills/deployment-readiness/SKILL.md) | DevOps uzmanı | Yayın öncesi eksikleri, yayın sonrası kontrolleri ve gerektiğinde eski sürüme dönüş adımlarını çıkarır. |
+| 🎻 [`production-delivery`](locales/tr/skills/production-delivery/SKILL.md) | Teknik lider | İşleri önem sırasına koyar. Kod değişimi için onay ister. |
+| 🛡️ [`security-audit`](locales/tr/skills/security-audit/SKILL.md) | Güvenlik uzmanı | Veri erişimini inceler ve riskleri gösterir. |
+| ⚙️ [`backend-engineering`](locales/tr/skills/backend-engineering/SKILL.md) | Backend geliştirici | Çift ödeme gibi sunucu hatalarını arar. |
+| 🗄️ [`database-api-design`](locales/tr/skills/database-api-design/SKILL.md) | Veritabanı mimarı | Eski sürüme uyumlu veri ve API geçişi planlar. |
+| 🎨 [`frontend-engineering`](locales/tr/skills/frontend-engineering/SKILL.md) | Frontend geliştirici | Hata ve yükleme anlarını, klavye ile kullanımı inceler. |
+| 🧪 [`testing-qa`](locales/tr/skills/testing-qa/SKILL.md) | Test mühendisi | Kritik işler ve kullanıcı rolleri için test planlar. |
+| 🚀 [`deployment-readiness`](locales/tr/skills/deployment-readiness/SKILL.md) | DevOps uzmanı | Yayın için kontrol listesi ve geri dönüş planı sunar. |
 
 Nereden başlayacağınızdan emin değilseniz `production-delivery` ile [altı alanı birlikte inceleyin](locales/tr/skills/production-delivery/references/audit-lenses.md). Tek bir sorunuz varsa ilgili beceriyi doğrudan kullanabilirsiniz.
 
