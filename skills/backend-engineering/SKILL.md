@@ -4,7 +4,7 @@ description: Builds and changes server-side code in Next.js and Node serverless 
 license: MIT
 compatibility: Written for Next.js (App Router) and Node on serverless hosts with PostgreSQL via Prisma or Supabase. The questions apply to any backend.
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   source: coding-orchestra
 ---
 

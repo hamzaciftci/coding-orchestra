@@ -1,0 +1,50 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, node: 22 }
+          - { os: windows-latest, node: 24 }
+          - { os: macos-latest, node: 26 }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Check manifests, both languages and release version
+        run: |
+          git rev-parse --verify 'v1.1.0^{commit}'
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            node evals/validate.mjs --expect-version "$GITHUB_REF_NAME"
+          else
+            node evals/validate.mjs
+          fi
+      - name: Run offline tests
+        run: node --test --test-concurrency=1 evals/tests/*.test.mjs
+      - name: Compare context with v1
+        if: runner.os == 'Linux'
+        run: |
+          node evals/context-cost.mjs --lang en >> "$GITHUB_STEP_SUMMARY"
+          node evals/context-cost.mjs --lang tr >> "$GITHUB_STEP_SUMMARY"

@@ -173,7 +173,10 @@ Windows PowerShell: `./install.ps1`, `./install.ps1 -Agent codex`, `./install.ps
 | `--force` / `-Force` | Replace a same-named skill that did not come from Coding Orchestra |
 | `--dry-run` / `-DryRun` | Show what would happen without changing anything |
 
-The installer only replaces Coding Orchestra skills. A different skill with the same name is left alone unless you pass `--force`.
+Start with `--dry-run` on the same scope and agent you plan to update. The installer verifies each copy before switching it into place. It recognizes the current language variants and published versions by content. Keep the `installer/` directory next to the scripts.
+
+- Local edits and unrelated skills are skipped (exit 2). Other skills may still install. Use `--skill NAME --force` only after reviewing that conflict. The installer reports the retained backup path.
+- Legacy cleanup only removes recognized, unmodified copies. Conflicting target or language flags and filesystem roots are rejected. Exit 1 indicates an error. Recovery is per skill.
 
 ### Manual
 

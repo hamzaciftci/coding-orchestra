@@ -32,81 +32,153 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-if ($En) { $Lang = "en" }
+if (($Tr -and $En) -or ($PSBoundParameters.ContainsKey("Lang") -and
+    (($Tr -and $Lang -ne "tr") -or ($En -and $Lang -ne "en")))) { throw "Conflicting languages" }
 if ($Tr) { $Lang = "tr" }
-
-if ($Lang -eq "tr") { $Src = Join-Path $ScriptDir "locales\tr\skills" } else { $Src = Join-Path $ScriptDir "skills" }
-if (-not (Test-Path $Src)) { Write-Error "Skill source not found: $Src"; exit 1 }
-
-$Mode = "user"
-if ($Dir) { $Base = $Dir; $Mode = "project" }
-elseif ($Project) { $Base = (Get-Location).Path; $Mode = "project" }
-else { $Base = $HOME }
-if (-not (Test-Path $Base)) { Write-Error "Directory not found: $Base"; exit 1 }
-
-$Targets = @()
-if ($Agent -eq "claude" -or $Agent -eq "all") { $Targets += (Join-Path $Base ".claude\skills") }
-if ($Agent -eq "codex" -or $Agent -eq "all") { $Targets += (Join-Path $Base ".agents\skills") }
-
-# Skills that existed in v1 and were merged or retired in v2.
+$Src = Join-Path $PSScriptRoot "skills"
+$Other = Join-Path $PSScriptRoot "locales/tr/skills"
+if ($Lang -eq "tr") { $Src, $Other = $Other, $Src }
+$Catalog = Get-Content -LiteralPath (Join-Path $PSScriptRoot "installer/releases.sha256") -Encoding UTF8
 $Legacy = @("general-coding", "bug-fix-refactor", "fullstack-delivery", "ui-ux-polish")
 
-# A skill folder is ours if it carries the v2 marker or the v1 `trigger:` field.
-function Test-Ours([string]$Path) {
-  $file = Join-Path $Path "SKILL.md"
-  if (-not (Test-Path $file)) { return $false }
-  $name = Split-Path $Path -Leaf
-  $text = Get-Content -LiteralPath $file -Raw -Encoding UTF8
-  if ($text -match "(?m)^  source: coding-orchestra") { return $true }
-  if ($text -match ("(?m)^trigger: /" + [regex]::Escape($name) + "\r?$")) { return $true }
-  return $false
+$Base = $HOME
+if ($Project) { $Base = (Get-Location).Path }
+if ($PSBoundParameters.ContainsKey("Dir")) {
+  if ($Project) { throw "Choose -Dir or -Project" }
+  if ([string]::IsNullOrWhiteSpace($Dir)) { throw "Missing directory" }
+  $Base = $Dir
 }
+$Root = Get-Item -LiteralPath $Base -Force
+if ($Root -isnot [IO.DirectoryInfo] -or $null -eq $Root.Parent) { throw "Invalid directory or filesystem root: $Base" }
+$Targets = @()
+if ($Agent -ne "codex") { $Targets += Join-Path $Root.FullName ".claude" }
+if ($Agent -ne "claude") { $Targets += Join-Path $Root.FullName ".agents" }
 
-foreach ($s in $Skill) {
-  if (-not (Test-Path (Join-Path (Join-Path $Src $s) "SKILL.md"))) { Write-Error "No such skill: $s"; exit 1 }
-}
-
-Write-Host "Coding Orchestra: installing $Lang skills ($Mode scope)"
-
-foreach ($Target in $Targets) {
-  Write-Host ""
-  Write-Host "  -> $Target"
-  if (-not $DryRun) { New-Item -ItemType Directory -Force -Path $Target | Out-Null }
-
-  $count = 0
-  foreach ($item in (Get-ChildItem -LiteralPath $Src -Directory | Sort-Object Name)) {
-    $name = $item.Name
-    if (-not (Test-Path (Join-Path $item.FullName "SKILL.md"))) { continue }
-    if ($Skill.Count -gt 0 -and ($Skill -notcontains $name)) { continue }
-    $dest = Join-Path $Target $name
-    if (Test-Path $dest) {
-      if (-not (Test-Ours $dest) -and -not $Force) {
-        Write-Host "     skip  $name (a different skill with this name is already installed; use -Force to replace it)"
-        continue
-      }
-      if (-not $DryRun) { Remove-Item -LiteralPath $dest -Recurse -Force -Confirm:$false }
+function Assert-Directory([string]$Path) {
+  if (Test-Path -LiteralPath $Path) {
+    $entry = Get-Item -LiteralPath $Path -Force
+    if ($entry -isnot [IO.DirectoryInfo] -or ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+      throw "Unsafe directory: $Path"
     }
-    if (-not $DryRun) { Copy-Item -LiteralPath $item.FullName -Destination $dest -Recurse -Force }
-    Write-Host "     ok    $name"
-    $count++
   }
+}
 
-  foreach ($name in $Legacy) {
-    $dest = Join-Path $Target $name
-    if (-not ((Test-Path $dest) -and (Test-Ours $dest))) { continue }
-    if ($PruneLegacy) {
-      if (-not $DryRun) { Remove-Item -LiteralPath $dest -Recurse -Force -Confirm:$false }
-      Write-Host "     removed legacy skill $name"
+# Include every file and directory, even hidden ones. Never traverse links.
+function Get-TreeRecords([IO.DirectoryInfo]$Directory, [string]$Prefix, $Hasher) {
+  foreach ($entry in $Directory.EnumerateFileSystemInfos()) {
+    $rel = "$Prefix/$($entry.Name)"
+    if (($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $entry.Name.Contains([char]10)) {
+      throw "Unsafe entry: $rel"
+    }
+    if ($entry -is [IO.DirectoryInfo]) {
+      "D $rel"
+      Get-TreeRecords $entry $rel $Hasher
     } else {
-      Write-Host "     note  legacy v1 skill '$name' is still installed; rerun with -PruneLegacy to remove it"
+      $stream = $entry.OpenRead()
+      try { $digest = [BitConverter]::ToString($Hasher.ComputeHash($stream)).Replace("-", "").ToLowerInvariant() }
+      finally { $stream.Dispose() }
+      "F $digest $rel"
     }
   }
-
-  Write-Host "     $count skill(s) installed"
 }
 
-Write-Host ""
-if ($DryRun) { Write-Host "Dry run: nothing was changed." }
-Write-Host "Done. Start a new session so the agent picks the skills up."
-Write-Host "Claude Code: type / to list them. Codex: type `$ or run /skills."
+function Get-Fingerprint([string]$Path) {
+  Assert-Directory $Path
+  $hasher = [Security.Cryptography.SHA256]::Create()
+  try {
+    [string[]]$records = @(Get-TreeRecords ([IO.DirectoryInfo]$Path) "." $hasher)
+    [Array]::Sort($records, [StringComparer]::Ordinal)
+    $text = if ($records.Length) { ($records -join "`n") + "`n" } else { "" }
+    return [BitConverter]::ToString($hasher.ComputeHash([Text.Encoding]::UTF8.GetBytes($text))).Replace("-", "").ToLowerInvariant()
+  } finally { $hasher.Dispose() }
+}
+
+# Stage outside the scanned directory. Rename on the same volume, restoring
+# the old directory on failure and retaining a backup if restoration fails.
+function Set-SkillDirectory($ParentDir, $Dest, $Before, $Source, $Expected, $Keep) {
+  $stage = Join-Path $ParentDir (".coding-orchestra." + [Guid]::NewGuid().ToString("N"))
+  $old = Join-Path $stage "old"
+  $new = Join-Path $stage "new"
+  [void][IO.Directory]::CreateDirectory($stage)
+  $active = $false
+  try {
+    if ($Source) {
+      Copy-Item -LiteralPath $Source -Destination $new -Recurse -Force
+      if ((Get-Fingerprint $new) -cne $Expected) { throw "Incomplete copy: $Source" }
+    }
+    if ($Before) {
+      [IO.Directory]::Move($Dest, $old)
+      if ((Get-Fingerprint $old) -cne $Before) { throw "Destination changed: $Dest" }
+    }
+    if ($Source) { [IO.Directory]::Move($new, $Dest) }
+    $active = $true
+  } finally {
+    if (!$active -and [IO.Directory]::Exists($old)) {
+      try { [IO.Directory]::Move($old, $Dest) }
+      catch { throw "Restore failed. Backup retained: $old. $_" }
+    }
+    if ($active -and $Keep) { Write-Host "Backup retained: $old" }
+    else { [IO.Directory]::Delete($stage, $true) }
+  }
+}
+
+$Items = @(Get-ChildItem -LiteralPath $Src -Directory | Where-Object {
+  Test-Path -LiteralPath (Join-Path $_.FullName "SKILL.md") -PathType Leaf
+} | Sort-Object Name)
+if (!$Items.Count) { throw "No skills found: $Src" }
+foreach ($s in $Skill) {
+  if ($s -cnotmatch '^[a-z0-9]+(-[a-z0-9]+)*$' -or $Items.Name -cnotcontains $s) { throw "No such skill: $s" }
+}
+foreach ($parentDir in $Targets) {
+  Assert-Directory $parentDir
+  Assert-Directory (Join-Path $parentDir "skills")
+}
+
+$status = 0
+if ($DryRun) { Write-Host "Dry run: no changes" }
+foreach ($parentDir in $Targets) {
+  $target = Join-Path $parentDir "skills"
+  Write-Host "Coding Orchestra ($Lang) -> $target"
+  foreach ($item in $Items) {
+    $name = $item.Name
+    if ($Skill.Count -and $Skill -cnotcontains $name) { continue }
+    $expected = Get-Fingerprint $item.FullName
+    $dest = Join-Path $target $name
+    Assert-Directory $dest
+    $before = $null
+    $keep = $false
+    if ([IO.Directory]::Exists($dest)) {
+      $before = Get-Fingerprint $dest
+      if ($before -ceq $expected) { Write-Host "  unchanged $name"; continue }
+      if ($Catalog -cnotcontains "$name $before" -and $before -cne (Get-Fingerprint (Join-Path $Other $name))) {
+        if (!$Force) {
+          Write-Host "  skip $name (local changes or different skill. Use -Force to back up and replace)"
+          $status = 2
+          continue
+        }
+        $keep = $true
+        Write-Host "  back up $name"
+      }
+    }
+    Write-Host "  install $name"
+    if (!$DryRun) {
+      [void][IO.Directory]::CreateDirectory($target)
+      Set-SkillDirectory $parentDir $dest $before $item.FullName $expected $keep
+    }
+  }
+  foreach ($name in $Legacy) {
+    $dest = Join-Path $target $name
+    Assert-Directory $dest
+    if (![IO.Directory]::Exists($dest)) { continue }
+    if (!$PruneLegacy) { Write-Host "  check legacy $name (-PruneLegacy)"; continue }
+    $before = Get-Fingerprint $dest
+    if ($Catalog -cnotcontains "$name $before") {
+      Write-Host "  skip modified or unknown legacy $name"
+      $status = 2
+      continue
+    }
+    Write-Host "  remove legacy $name"
+    if (!$DryRun) { Set-SkillDirectory $parentDir $dest $before $null $null $false }
+  }
+}
+exit $status

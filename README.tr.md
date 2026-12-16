@@ -173,7 +173,10 @@ Windows PowerShell: `./install.ps1 -Tr`, `./install.ps1 -Tr -Agent codex`, `./in
 | `--force` / `-Force` | Coding Orchestra'dan gelmeyen aynı adlı bir skill'in üzerine yazar |
 | `--dry-run` / `-DryRun` | Hiçbir şeyi değiştirmeden ne olacağını gösterir |
 
-Kurulum script'i yalnızca Coding Orchestra skill'lerinin üzerine yazar. Aynı adla başka bir skill kuruluysa `--force` vermediğiniz sürece ona dokunmaz.
+Güncelleyeceğiniz hedef ve agent için önce `--dry-run` çalıştırın. Kurucu her kopyayı yerine taşımadan önce doğrular. İki dilin mevcut kopyalarını ve yayımlanmış sürümleri içeriklerine göre tanır. `installer/` klasörünü kurulum betiklerinin yanında tutun.
+
+- Yerel düzenlemeler ve başka bir pakete ait skill'ler atlanır (çıkış 2). Diğer skill'lerin kurulumu sürebilir. Çakışmayı inceledikten sonra gerekirse `--skill AD --force` kullanın. Kurucu sakladığı yedeğin yolunu gösterir.
+- Eski sürüm temizliği yalnızca tanınan ve değiştirilmemiş kopyaları kaldırır. Çelişen hedef ve dil seçenekleri ile dosya sistemi kökleri reddedilir. Çıkış 1 hata anlamına gelir. Kurtarma her skill için ayrı yapılır.
 
 ### Elle
 

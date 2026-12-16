@@ -7,6 +7,8 @@ Use the parts that fit the project. An empty table adds nothing; leave out secti
 - [Priority scale](#priority-scale)
 - [Audit report and roadmap](#audit-report-and-roadmap)
 - [Slice update](#slice-update)
+- [Minimum release checklist](#minimum-release-checklist)
+- [Verdict rules](#verdict-rules)
 - [Final report](#final-report)
 
 ## Priority scale
@@ -68,6 +70,24 @@ Baseline checks: install <ok/fail>, typecheck <…>, lint <…>, tests <n passed
 - **Next:** <next slice>
 ```
 
+## Minimum release checklist
+
+Use this list when `deployment-readiness` is unavailable. For each check record **Pass** with evidence, **Fail** with the blocker, **Confirm** with who can verify it and how, or **N/A** with a reason.
+
+1. Run the project's required checks and production build without suppressing failures.
+2. Check required configuration by name, runtime compatibility, database connections and scheduled jobs. Leave platform settings you cannot see as **Confirm**.
+3. Check for open Critical or High security findings and risks to data. Check migration order, backup availability for destructive changes and whether the previous build can run against the resulting schema.
+4. Identify the rollback procedure, what it cannot undo and where to watch for errors after release.
+5. On an authorized preview or production deployment, verify the expected page or health response and the critical user flows. Record the environment and results. If no such deployment is available, mark these checks **Confirm**. Never deploy just to complete the checklist.
+
+## Verdict rules
+
+Apply the first matching rule with either checklist.
+
+- **Not ready** if a required check failed, a release blocker remains (including Blocker or Critical roadmap items and High or Critical security findings), or a known risk makes rollback unsafe without a recovery plan.
+- **Ready with conditions** if any required evidence is missing, including an untested critical flow or a pending smoke check. List each condition, owner and verification step before release.
+- **Ready** only when all applicable checks passed with evidence and no release blockers remain.
+
 ## Final report
 
 ```markdown
@@ -100,7 +120,7 @@ Baseline checks: install <ok/fail>, typecheck <…>, lint <…>, tests <n passed
 <Rotations, dashboard checks, approvals.>
 
 ## Release checklist and smoke result
-<From the deployment-readiness skill.>
+<Full or minimum checklist, evidence, pending confirmations and smoke result by environment.>
 
 ## Rollback
 <How, and what it does not undo.>
