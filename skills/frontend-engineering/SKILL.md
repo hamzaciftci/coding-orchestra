@@ -4,7 +4,7 @@ description: Builds and polishes React, Next.js App Router and Tailwind interfac
 license: MIT
 compatibility: Written for React with the Next.js App Router and Tailwind CSS. The quality bar and the polish review apply to any component framework.
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
   source: coding-orchestra
 ---
 
@@ -36,6 +36,14 @@ Polish must not change behaviour. Form submission, navigation, analytics hooks a
 
 ## Verifying
 
-Look at the result in a browser if you have any way to (a dev server and a browser tool, screenshots, the project's visual or end-to-end tests), at mobile and desktop widths and in both themes. Run typecheck, lint and tests. If you could not see it rendered, say so plainly; UI that only compiled has not been verified.
+In a browser, test each theme at 360 and 1440 px through `empty`, `loading`, `error` and `success`. Tab into the form, enter synthetic data, submit, fail and retry. Confirm the expected control has visible keyboard focus, the state is visible and the page does not overflow. Compare input during loading and after failure. Run typecheck, lint and tests separately.
+
+Run [scripts/ui-report.mjs](scripts/ui-report.mjs) per screen and theme with `node scripts/ui-report.mjs evidence.json`. Pass a JSON array of eight actual observations. Include a trace reference or a specific manual observation in `evidence`. The following single row illustrates the format.
+
+```json
+[{"width":360,"state":"error","visible":true,"noOverflow":true,"focusVisible":true,"inputPreserved":true,"evidence":"Trace 7, retry step"}]
+```
+
+`inputPreserved` applies to loading and error. For screenshots, add a `screenshot` PNG path per row. Use eight distinct files at the stated widths. The script checks PNG headers and dimensions. Inspect the images yourself. A false check fails (exit 1). Missing, duplicate or incomplete observations are unverified (exit 2). Only eight complete passing rows pass (exit 0).
 
 Changes to global tokens, the theme or shared base components affect every screen. Check a few unrelated screens after touching them, and mention the reach of the change in your summary.
