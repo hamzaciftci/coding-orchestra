@@ -1,6 +1,6 @@
 {
   "name": "coding-orchestra-tr",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Coding Orchestra'nın Türkçe sürümü: Next.js / serverless web uygulamalarını production'a taşımak için yedi Agent Skill (güvenlik denetimi, backend, veritabanı ve API tasarımı, frontend, test, deploy hazırlığı ve uçtan uca teslimat).",
   "author": {
     "name": "Hamza Çiftçi",

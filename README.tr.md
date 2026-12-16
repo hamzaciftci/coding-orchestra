@@ -15,7 +15,9 @@
 
 > 🇬🇧 English → [README.md](README.md) · v1'den (11 skill) mi geliyorsunuz? → [v1'den geçiş](#v1den-geçiş)
 
-Güncel modeller genel mühendislik pratiğini zaten biliyor. Gerçek bir projede eksik olan, stack'e ve işe özgü bilgi: Server Actions, Supabase row level security ya da Vercel cron'un production'da nasıl bozulduğu, geri alınamaz bir şeye dokunmadan önce nerede durup sorulacağı, işe yarar bir denetim raporunun neye benzediği. Bu skill'ler tam olarak bu bilgiyi verir, fazlasını değil, ve yalnızca görev gerektirdiğinde yüklenir.
+**[Kısmi iade için örnek yayın raporu](docs/examples/refunds.tr.md)** · [Kurulum](#kurulum) · [Son sürüm](https://github.com/hamzaciftci/coding-orchestra/releases/latest)
+
+Bir Git değişikliğinden başlayın. Etkilenen istemcileri bulun, eski sözleşmeyi deneyin ve test sonuçlarını aynı raporda toplayın. Dosyalar değişirse önceki bulgular yeniden doğrulama bekler. Yalnızca bir konuda yardıma ihtiyacınız varsa ilgili skill'i tek başına kurabilirsiniz.
 
 ---
 
@@ -36,13 +38,14 @@ cd coding-orchestra
 ./install.sh --agent all --tr        # Windows: ./install.ps1 -Agent all -Tr
 ```
 
-Sonra işi anlatın:
+Bir projede şu isteği deneyin.
 
 ```
-Yayına çıkmadan önce bu uygulamada güvenlik açığı var mı bak. Sadece raporla, kod değiştirme.
+Son commit hangi kullanıcı akışlarını etkiliyor? İlgili istemcileri ve testleri göster.
+Kanıtlanamayanları ayrı belirt. Dosyaları değiştirme.
 ```
 
-Agent, açıklamasına bakarak `security-audit` skill'ini seçer. İngilizce set ve projeye özel kurulum dahil diğer seçenekler [Kurulum](#kurulum) bölümünde.
+Doğrudan seçim için Codex'te `$production-delivery`, Claude Code Türkçe plugin'inde `/coding-orchestra-tr:production-delivery` kullanın.
 
 ---
 
@@ -68,7 +71,7 @@ Güvenlik çalışması savunma amaçlıdır. Skill'ler sahibi olduğunuz ya da 
 
 ## Kullanım
 
-İşi anlatın; agent onu bir skill'in açıklamasıyla eşleştirir:
+[Claude Code](https://code.claude.com/docs/en/skills) seçimde açıklamaları kullanır. [Codex CLI](https://learn.chatgpt.com/docs/build-skills) 0.176.0 ve sonrasında varsayılan başlangıç listesi adları ve konumları içerir. Otomatik seçim istemciye ve ayarlarına bağlıdır.
 
 ```
 Bu projeyi baştan sona denetle ve bana bir yol haritası çıkar. Kapsamı onaylayana kadar kod değiştirme.
@@ -120,7 +123,7 @@ v2, iki firmanın Agent Skills için yayımladığı önerileri izler; böylece 
 | Öneri | Coding Orchestra'da nasıl uygulandı |
 |---|---|
 | Yalnızca Agent Skills spesifikasyonunda tanımlı alanları kullan | Frontmatter `name`, `description`, `license`, `compatibility` ve `metadata` ile sınırlı. v1'deki standart dışı `trigger:` alanı kaldırıldı. |
-| Açıklama üçüncü şahıs ağzından yazılır; skill'in ne yaptığını **ve ne zaman kullanılacağını** söyler, çünkü skill yüklenmeden önce agent'ın gördüğü tek şey odur | Her açıklama önce kapsamı, sonra bir "Use when…" cümlesini içerir. Kapsam dışı istekler (hata düzeltme, refactor, CI) agent'a skill'siz bırakılır. |
+| Açıklama üçüncü şahıs ağzından yazılır; skill'in ne yaptığını **ve ne zaman kullanılacağını** söyler | Her açıklama önce kapsamı, sonra bir "Use when…" cümlesini içerir. Kapsam dışı istekler (hata düzeltme, refactor, CI) agent'a skill'siz bırakılır. |
 | `SKILL.md` kısa tutulur (500 satırın çok altında); ayrıntı yalnızca gerektiğinde yüklenen dosyalara taşınır (kademeli yükleme), tek seviye derinlikte | Her `SKILL.md` 60 satırın altında. Stack'e özgü ayrıntı `references/` altında ve doğrudan `SKILL.md`'den link verilir. |
 | Katı kurallar yığmak yerine gerekçeyi açıkla, yöntemi modele bırak | Skill'ler sonucu, sınırları ve muhakeme gerektiren kararları gerekçeleriyle anlatır. Büyük harfli MUST listeleri yok. |
 | Deterministik, tekrarlanabilir işler için script kullan | `scripts/` altında envanter ve smoke kontrol script'leri; agent çalıştırır, tek başına da okunabilir. |
@@ -143,22 +146,46 @@ skills/security-audit/
 
 ---
 
-## Sonuçlar
+## Ölçümler
 
-2026-10-05 tarihinde v1'e karşı ölçüldü; tüm sayılar ve sınırları [`evals/RESULTS.md`](evals/RESULTS.md) dosyasında.
+### Mevcut bağlam tahmini
 
-- **Daha az context.** Bir skill tetiklendiğinde gövdesi, yerini aldığı v1 dosyasından %57–86 daha küçük; genel kodlama ve hata düzeltme istekleri artık hiçbir şey yüklemiyor. Her oturumda duran skill listesi %23 büyüdü, çünkü açıklamalar artık her skill'in ne zaman kullanılacağını da söylüyor.
-- **Daha isabetli seçim.** Kapsam içindeki 32 isteğin 31–32'sinde doğru skill seçildi; kapsam dışındaki 14 isteğin hiçbirinde skill yüklenmedi (v1 bunların 4–6'sında yüklüyordu).
-- **Denetim başarısı modele bağlı.** Sonnet'te her koşul, skill'li ya da skill'siz, tohumlanmış 30 hatanın hepsini buldu; iyileşen raporun kendisiydi. Haiku'da v2 ortalama 30'da 25,7 buldu; v1 21,5, skill'siz 19,5. Fark büyük ölçüde stack'e özgü hatalardan geliyor.
-- **Çalıştırması daha ucuz değil.** Denetim başına token kullanımı v1 ile aşağı yukarı aynı.
+<!-- context-cost:start -->
+Her hücre **İngilizce / Türkçe** tahmini token sayısını gösterir. İki liste sütunu alternatif senaryolardır. Codex için örnek bir proje yolu kullanılır. Referanslar yalnızca gerektiğinde yüklenir.
 
-Örneklem küçük (her hücrede iki ya da üç çalıştırma), benchmark projesini skill'lerin yazarı hazırladı ve Codex içinde henüz hiçbir şey çalıştırılmadı.
+| Skill | Ad + açıklama | Codex (ad + konum) | Gövde | Tüm referanslar |
+|---|---:|---:|---:|---:|
+| `backend-engineering` | 120 / 201 | 16 / 21 | 861 / 1264 | 2908 / 4059 |
+| `database-api-design` | 126 / 213 | 16 / 21 | 881 / 1274 | 3343 / 4782 |
+| `deployment-readiness` | 116 / 204 | 17 / 22 | 906 / 1306 | 2687 / 3824 |
+| `frontend-engineering` | 123 / 203 | 17 / 22 | 1014 / 1471 | 2587 / 3666 |
+| `production-delivery` | 77 / 123 | 16 / 21 | 1148 / 1650 | 2925 / 4156 |
+| `security-audit` | 115 / 207 | 14 / 18 | 1193 / 1757 | 3121 / 4446 |
+| `testing-qa` | 112 / 198 | 12 / 15 | 788 / 1127 | 1706 / 2364 |
+| **Toplam** | 789 / 1349 | 108 / 140 | 6791 / 9849 | 19277 / 27297 |
+<!-- context-cost:end -->
+
+`node evals/quality/check.mjs` komutu 14 görev ve iki dilde toplam 28 istem için çevrimdışı kontrolleri çalıştırır. [Kalite kılavuzu](evals/quality/README.md) örnek çıktıları, CLI simülasyonlarını ve isteğe bağlı model karşılaştırmalarını ayrı ele alır. Gerçek model denemeleri açıkça etkinleştirilir ve ücret doğurabilir.
+
+### Önceki deneyler
+
+[5 Ekim 2026 kayıtlarında](evals/RESULTS.md) v2.0.0, dört toplu seçim denemesinde kapsam içi 32 isteğin 31-32'sini doğru yanıtladı. Her denemede kapsam dışı 14 istekte gereksiz seçim sıfırdı. O tarihte ad ve açıklama listesi v1'e göre İngilizcede %23, Türkçede %59 büyüdü. Bunlar o sürümün tahminleridir.
+
+Haiku'nun üç v2.0.0 denetiminde ortalama sonuç 25,7/30 oldu. Sonnet ilk v2 taslağında sınandı. Örneklem küçük ve tek proje kullanıldı. Bu sonuçlarla güncel sürümün veya başka bir istemcinin başarımı ölçülemez. [Yeni deneyleri inceleyin](evals/README.md).
 
 ---
 
 ## Kurulum
 
 Varsayılan dil İngilizcedir. Her yolun Türkçe karşılığı vardır.
+
+| İhtiyaç | Kurulum yolu |
+|---|---|
+| Hemen denemek | [Yerel örnek](docs/examples/refunds.tr.md), kurulum gerektirmez |
+| Claude Code | Aşağıdaki plugin komutları |
+| Codex plugin | Tek dil için [yerel marketplace](evals/plugins/README.md) |
+| Codex veya iki istemci | Klasik kurulum betiği, proje kapsamı için `--project` |
+| Tek skill | Betikte `--skill testing-qa` veya arşivden elle kurulum |
 
 ### Claude Code plugin
 
@@ -169,6 +196,19 @@ Varsayılan dil İngilizcedir. Her yolun Türkçe karşılığı vardır.
 ```
 
 Claude Code kurulum kapsamını sorar (user, project ya da local). Plugin skill'leri namespace ile gelir: `/coding-orchestra-tr:security-audit`, `/coding-orchestra:security-audit`.
+
+### Codex plugin
+
+Her ortamda tek kurulum yöntemi seçin. Repo kökünde yeni bir yerel marketplace dizini oluşturun. Codex bu dizini kullandığı sürece dizini koruyun.
+
+```bash
+node evals/plugins/stage.mjs ../coding-orchestra-market
+codex plugin marketplace add ../coding-orchestra-market
+codex plugin add coding-orchestra-tr@coding-orchestra
+codex plugin list --json | node evals/plugins/check.mjs
+```
+
+Son komut etkin plugin'leri denetler. Doğrudan kopyalanan skill'leri de kontrol etmek için mevcut kurulum dizinini komutun sonuna ekleyin. Ayrıntılar [yerel marketplace kılavuzunda](evals/plugins/README.md).
 
 ### Kurulum script'i (Claude Code, Codex ya da ikisi)
 
@@ -206,6 +246,12 @@ cp -r locales/tr/skills/security-audit ~/.agents/skills/     # Codex
 ```
 
 İngilizce skill'ler `skills/` altındadır. İki dil aynı skill adlarını kullanır; bir konuma tek dil kurun.
+
+### Güncelleme ve kaldırma
+
+- [GitHub Releases](https://github.com/hamzaciftci/coding-orchestra/releases/latest) üzerinden dilinize ait ZIP ve `SHA256SUMS` dosyasını indirin. Çıktıyı aynı dosya adının satırıyla karşılaştırın. PowerShell'de `Get-FileHash -Algorithm SHA256 <dosya>`, macOS veya Linux'ta `shasum -a 256 <dosya>` kullanın. Betikler için tam kaynak kodunu indirin.
+- Git ile güncellemek için temiz kopyada `git pull --ff-only` çalıştırın. İlk kurulumdaki dil, agent ve kapsam seçeneklerini aynen koruyun. Önce `--dry-run` veya `-DryRun` ile inceleyin.
+- Eklentiyi kurduğunuz istemcinin plugin yöneticisinden kaldırın. Elle veya betikle kurduysanız yalnızca kurduğunuz skill klasörlerini taranan dizinin dışına taşıyın. Özel değişiklikleri ve diğer paketleri koruyun. Yeni oturumda listeyi kontrol edin.
 
 ### İsteğe bağlı: çalışma anlaşması
 
@@ -250,7 +296,11 @@ coding-orchestra/
 ├── locales/tr/              # Türkçe skill'ler, plugin manifest'i ve çalışma anlaşması
 ├── templates/AGENTS.md      # isteğe bağlı, her zaman açık çalışma anlaşması
 ├── .claude-plugin/          # plugin ve marketplace manifest'leri
+├── .agents/plugins/         # Codex marketplace
+├── plugin.json              # taşınabilir plugin manifesti
 ├── evals/                   # validator, context maliyeti, seçim testi, denetim benchmark'ı
+├── docs/examples/          # örnek yayın kararı ve ekran görüntüleri
+├── installer/             # SHA-256
 ├── install.sh, install.ps1
 └── README.md, README.tr.md, CONTRIBUTING.md, CHANGELOG.md, LICENSE
 ```

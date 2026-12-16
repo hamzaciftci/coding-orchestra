@@ -4,7 +4,7 @@ description: Plans and writes tests aimed at what actually breaks in production 
 license: MIT
 compatibility: Examples assume a TypeScript web app tested with Vitest or Jest and Playwright. The risk-first approach applies to any stack.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   source: coding-orchestra
 ---
 

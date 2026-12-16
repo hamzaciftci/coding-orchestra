@@ -1,13 +1,19 @@
 # Evals
 
-Tools for checking that a change to the skills is an improvement and not only a rewrite. Everything runs on Node 18+ with no dependencies. Recorded results are in [RESULTS.md](RESULTS.md).
+Use Node 22, 24 or 26 and a full Git clone with tags for the offline suite. Run `node --test --test-concurrency=1 evals/tests/*.test.mjs` from the repository root in Bash. Optional browser, native plugin and model exercises have separate prerequisites. Recorded historical results are in [RESULTS.md](RESULTS.md).
 
 | What | Command | Needs a model? |
 |---|---|---|
 | Structure, spec compliance, size budgets, links, EN/TR parity, manifests | `node evals/validate.mjs` | no |
 | Validator regression tests and replay of six saved selection runs | `node --test evals/tests/validation.test.mjs` | no |
 | Context footprint, v1 vs current | `node evals/context-cost.mjs [--lang tr]` | no |
-| Skill selection from descriptions | `evals/trigger/` | yes |
+| Verify both generated context tables | `node evals/context-cost.mjs --check-readme` | no |
+| Offline selection and cost regression checks | `node --test evals/tests/selection.test.mjs` | no |
+| Skill selection proxies | `evals/trigger/` | only for new model answers |
+| [Bilingual quality examples](quality/README.md) | `node evals/quality/check.mjs` | no |
+| [Local Codex marketplace](plugins/README.md) | `node --test evals/tests/plugins.test.mjs` | no |
+| [Refund replay](fixtures/order-contract/README.md) | `node --test evals/tests/orders.test.mjs` | no |
+| [Eight UI states](fixtures/order-ui/README.md) | `node evals/fixtures/order-ui/check.mjs` | no, requires Playwright and Chromium |
 | Audit quality on seeded flaws | `evals/audit/` | yes |
 
 ## validate.mjs
@@ -20,11 +26,42 @@ One historical warning is expected. In `results/2026-10-05/audit.json`, run 11 (
 
 ## context-cost.mjs
 
-Compares what a session has to carry with v1 (read from the `v1.1.0` git tag) and with the current tree, split by when the cost is paid: the always-on listing, the body loaded when a skill triggers, and references loaded on demand. Token counts are character-based estimates; use them to compare, not to bill.
+Run `node evals/context-cost.mjs --lang en` or `--lang tr` to compare the current tree with the local `v1.1.0` Git tag. The historical listing counts each name and description. The separate Codex scenario substitutes a fixed project-relative location for the description. Use one listing at a time. The body loads on activation and the references column assumes every reference was read. Scripts, their output and the surrounding chat are excluded.
+
+The original heuristic rounds each listing entry, body and individual reference separately. Divide Unicode code points by four for English or three for Turkish. Even identical paths get different estimates under those two assumptions. These are comparative estimates, not a tokenizer measurement or a bill. JSON retains `v1`, `v2` and `scenarios`, adding `bySkill` and `codexListing`.
+
+Generate each README block on stdout and replace the existing block including the comment markers. Both languages use the same calculation. These table commands work without the historical Git tag.
+
+```bash
+node evals/context-cost.mjs --table --lang en
+node evals/context-cost.mjs --table --lang tr
+node evals/context-cost.mjs --check-readme
+```
 
 ## trigger/
 
-Does the agent pick the right skill from the descriptions alone, and does it stay quiet when no skill applies?
+### Current selection profiles
+
+The scripts build prompts and score supplied answers offline. No model is invoked. The profiles simulate different information available at selection time. They do not establish what a particular installed agent sees or how often it activates a skill.
+
+| Profile | What appears in the prompt | Cases per language and split |
+|---|---|---:|
+| `codex` | Names and sample paths under `.agents/skills/` | 7 in scope + 7 near misses |
+| `description` | Names and the current descriptions | 7 in scope + 7 near misses |
+| `direct` | Names and paths, with an explicit `$skill-name` in each request | 7 explicit requests |
+
+`selection.json` contains 28 paired English and Turkish cases, 56 requests altogether. Each skill has one positive and one adjacent out-of-scope request in each split. Both translations stay in the same split. Tune on `dev`, freeze the changes and reserve `holdout` for evaluation. The labels are public. Give only the printed prompt to the evaluator in a fresh context. Keep the two languages, splits and profiles separate. Explicit invocation measures whether the named skill was selected and has no negative denominator.
+
+```bash
+node evals/trigger/prompt.mjs --profile codex --split dev --lang en
+node evals/trigger/score.mjs --profile codex --split dev --lang en answers.json --json
+```
+
+Use the same flags for the prompt and scorer. Return one flat JSON object with every printed ID as a key and a skill name or explicit `null` as its value. IDs encode profile, split and language to prevent mixing results. Invalid answer sets fail before any score is emitted. Valid runs distinguish a missed activation (`missed`), selection of a different skill (`wrongSkill`) and an unnecessary activation (`unnecessary`). Tests with synthetic answers verify scoring logic only.
+
+### Historical selection proxy
+
+Omit both `--profile` and `--split` to use the original mixed-language requests and output format.
 
 - `queries.json`: 46 requests in English and Turkish. 32 should activate a skill; 14 are out of scope, including near misses (a bug fix, a refactor, a CI workflow, a React Native feature).
 - `prompt.mjs` prints a prompt containing one version's skill listing and all requests.
@@ -63,4 +100,4 @@ Run each condition at least three times. Variance between runs of a small model 
 
 - One fixture, written by the same author as the skills and the inventory script. Several seeded flaws correspond to patterns the script looks for. A second fixture written by someone else would be a fairer test.
 - Small samples. See RESULTS.md for exact run counts.
-- No benchmark yet for the other six skills beyond validation and the selection test.
+- The historical audit benchmark covers only `security-audit`. Selection accuracy alone cannot establish the quality of a skill's output.

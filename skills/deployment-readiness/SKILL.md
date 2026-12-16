@@ -4,7 +4,7 @@ description: Checks whether a web project is ready to ship and closes the gaps, 
 license: MIT
 compatibility: Helper scripts need Node.js 18+. Platform notes are written for Next.js on Vercel with PostgreSQL (Supabase, Prisma); the method applies to other serverless hosts.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   source: coding-orchestra
 ---
 

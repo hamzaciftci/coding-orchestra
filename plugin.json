@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "coding-orchestra",
+  "version": "2.2.0",
+  "description": "Seven Agent Skills for building, testing and releasing Next.js and serverless web apps.",
+  "author": {
+    "name": "Hamza Çiftçi",
+    "url": "https://github.com/hamzaciftci"
+  },
+  "homepage": "https://github.com/hamzaciftci/coding-orchestra",
+  "repository": "https://github.com/hamzaciftci/coding-orchestra",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Coding Orchestra",
+        "shortDescription": "Review and ship web apps with seven engineering skills",
+        "developerName": "Hamza Çiftçi",
+        "category": "Developer Tools",
+        "logo": "./.claude-plugin/icon.png",
+        "brandColor": "#6E56CF",
+        "defaultPrompt": [
+          "Review this project for release readiness and propose a plan."
+        ]
+      }
+    }
+  }
+}

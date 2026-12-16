@@ -4,7 +4,7 @@ description: Builds and polishes React, Next.js App Router and Tailwind interfac
 license: MIT
 compatibility: Written for React with the Next.js App Router and Tailwind CSS. The quality bar and the polish review apply to any component framework.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   source: coding-orchestra
 ---
 

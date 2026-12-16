@@ -15,7 +15,9 @@
 
 > 🇹🇷 Türkçe için → [README.tr.md](README.tr.md) · Coming from v1 (11 skills)? → [Upgrading from v1](#upgrading-from-v1)
 
-Current models already know general engineering practice. What they lack on a real project is the knowledge specific to the stack and the job: how Server Actions, Supabase row level security or Vercel cron fail in production, where to stop and ask before touching something irreversible, what a useful audit report looks like. These skills provide that knowledge, and nothing else, and they load only when the task needs them.
+**[Read a sample release decision](docs/examples/refunds.md)** · [Choose an install method](#install) · [Latest release](https://github.com/hamzaciftci/coding-orchestra/releases/latest)
+
+Start with a Git change. Trace affected clients, check the old contract and collect evidence for a release decision. When files change, previous findings need verification again. Each specialist also works independently.
 
 ---
 
@@ -36,13 +38,14 @@ cd coding-orchestra
 ./install.sh --agent all        # Windows: ./install.ps1 -Agent all
 ```
 
-Then describe the work:
+Try this in a project.
 
 ```
-Check this app for security holes before we launch. Report only, don't change code.
+Review the last commit. Which user flows changed? Show me the affected clients
+and tests, and list what you could not verify. Leave the files unchanged.
 ```
 
-The agent picks `security-audit` from its description. Other install options, including Turkish and project-scoped installs, are under [Install](#install).
+Call `$production-delivery` in Codex or `/coding-orchestra:production-delivery` in the English Claude Code plugin to select it explicitly.
 
 ---
 
@@ -68,7 +71,7 @@ Security work is defensive. The skills are for auditing and fixing systems you o
 
 ## Usage
 
-Describe the work; the agent matches it to a skill's description:
+[Claude Code](https://code.claude.com/docs/en/skills) uses descriptions for selection. [Codex CLI](https://learn.chatgpt.com/docs/build-skills) defaults to names and locations in the initial list starting with 0.176.0. Automatic selection depends on the client and its settings.
 
 ```
 Audit this project end to end and give me a roadmap. Don't change code until I approve the scope.
@@ -120,7 +123,7 @@ v2 follows the published guidance for Agent Skills from both vendors, so the sam
 | Guidance | How Coding Orchestra applies it |
 |---|---|
 | Use only the fields defined by the Agent Skills specification | Frontmatter is limited to `name`, `description`, `license`, `compatibility` and `metadata`. The non-standard `trigger:` field from v1 is gone. |
-| The description is written in the third person and says what the skill does **and when to use it**, since that is all the agent sees before the skill loads | Every description names its scope, then a "Use when…" clause. Out-of-scope requests (bug fixes, refactors, CI) are left for the agent to handle without a skill. |
+| The description is written in the third person and says what the skill does **and when to use it** | Every description names its scope, then a "Use when…" clause. Out-of-scope requests (bug fixes, refactors, CI) are left for the agent to handle without a skill. |
 | Keep `SKILL.md` concise (well under 500 lines); move detail into files that load only when needed (progressive disclosure), one level deep | Each `SKILL.md` is under 60 lines. Stack-specific detail lives in `references/`, linked directly from `SKILL.md`. |
 | Explain the reasoning instead of stacking rigid rules, and leave the method to the model | Skills describe the outcome, the boundaries and the judgment calls, with reasons. No all-caps MUST lists. |
 | Use scripts for deterministic, repeatable work | Inventory and smoke-check scripts in `scripts/`, run by the agent and readable on their own. |
@@ -143,22 +146,46 @@ skills/security-audit/
 
 ---
 
-## Results
+## Measurements
 
-Measured on 2026-10-05 against v1; full numbers and their limits are in [`evals/RESULTS.md`](evals/RESULTS.md).
+### Current context estimates
 
-- **Less context.** When a skill triggers, its body is 57–86% smaller than the v1 file it replaces, and general coding or bug-fix requests now load nothing. The always-on skill listing grew by 23%, because descriptions now say when to use each skill.
-- **Better selection.** The right skill was picked for 31–32 of 32 in-scope requests, and no skill loaded on any of 14 out-of-scope requests (v1 loaded one on 4–6 of them).
-- **Audit recall depends on the model.** On Sonnet every condition, with or without a skill, found all 30 seeded flaws; what improved was the report. On Haiku, v2 found 25.7 of 30 on average against 21.5 for v1 and 19.5 with no skill, mostly on stack-specific flaws.
-- **Not cheaper to run.** Tokens per audit were about the same as v1.
+<!-- context-cost:start -->
+Cells show estimated tokens in **English / Turkish**. The two listing columns model separate scenarios. The Codex estimate uses a sample project path. References load on demand.
 
-Samples are small (two or three runs per cell), the benchmark fixture was written by the skills' author, and nothing has been run inside Codex yet.
+| Skill | Name + description | Codex (name + path) | Body | All references |
+|---|---:|---:|---:|---:|
+| `backend-engineering` | 120 / 201 | 16 / 21 | 861 / 1264 | 2908 / 4059 |
+| `database-api-design` | 126 / 213 | 16 / 21 | 881 / 1274 | 3343 / 4782 |
+| `deployment-readiness` | 116 / 204 | 17 / 22 | 906 / 1306 | 2687 / 3824 |
+| `frontend-engineering` | 123 / 203 | 17 / 22 | 1014 / 1471 | 2587 / 3666 |
+| `production-delivery` | 77 / 123 | 16 / 21 | 1148 / 1650 | 2925 / 4156 |
+| `security-audit` | 115 / 207 | 14 / 18 | 1193 / 1757 | 3121 / 4446 |
+| `testing-qa` | 112 / 198 | 12 / 15 | 788 / 1127 | 1706 / 2364 |
+| **Total** | 789 / 1349 | 108 / 140 | 6791 / 9849 | 19277 / 27297 |
+<!-- context-cost:end -->
+
+Use `node evals/quality/check.mjs` for the offline checks on 14 tasks and 28 bilingual prompts. The [quality guide](evals/quality/README.md) separates test examples, simulated CLI runs and optional model comparisons. Model runs require explicit opt-in and may incur charges.
+
+### Historical results
+
+In the [October 5, 2026 runs](evals/RESULTS.md), v2.0.0 chose correctly for 31-32 of 32 in-scope requests in four batched selection trials. All four left 14 out-of-scope requests alone. The estimated name and description listing grew by 23% in English and 59% in Turkish compared with v1.
+
+Haiku averaged 25.7/30 in three v2.0.0 audit runs. Sonnet ran against the first v2 draft. The samples were small and used one fixture. These figures cannot establish performance for this version or a different client. [See the current evaluation tools](evals/README.md).
 
 ---
 
 ## Install
 
 English is the default. Each route has a Turkish variant.
+
+| Goal | Method |
+|---|---|
+| Preview the result | [Local example](docs/examples/refunds.md), no installation |
+| Claude Code | Plugin commands below |
+| Codex plugin | [Local marketplace](evals/plugins/README.md) for one language |
+| Codex or both clients | Installer, with `--project` for the current project |
+| Just one skill | Installer with `--skill testing-qa` or a manual copy from a ZIP |
 
 ### Claude Code plugin
 
@@ -169,6 +196,19 @@ English is the default. Each route has a Turkish variant.
 ```
 
 Claude Code asks for an install scope (user, project or local). Plugin skills are namespaced: `/coding-orchestra:security-audit`, `/coding-orchestra-tr:security-audit`.
+
+### Codex plugin
+
+Use one installation method per environment. From the repository root, create a new local marketplace directory and keep it available to Codex.
+
+```bash
+node evals/plugins/stage.mjs ../coding-orchestra-market
+codex plugin marketplace add ../coding-orchestra-market
+codex plugin add coding-orchestra@coding-orchestra
+codex plugin list --json | node evals/plugins/check.mjs
+```
+
+The last command checks enabled plugins. Append the path of an existing direct skill installation to include it in the check. [See the local marketplace guide](evals/plugins/README.md) for details.
 
 ### Installer script (Claude Code, Codex or both)
 
@@ -206,6 +246,12 @@ cp -r skills/security-audit ~/.agents/skills/     # Codex
 ```
 
 Turkish skills are in `locales/tr/skills/`. Both languages use the same skill names, so install one language per location.
+
+### Update or remove
+
+- Download the language ZIP and `SHA256SUMS` from [GitHub Releases](https://github.com/hamzaciftci/coding-orchestra/releases/latest). Compare its digest with the matching filename using `Get-FileHash -Algorithm SHA256 <file>` in PowerShell or `shasum -a 256 <file>` on macOS or Linux. Use the complete source for the installers.
+- For Git updates, run `git pull --ff-only` from a clean checkout. Repeat the original agent, language and scope options, first with `--dry-run` or `-DryRun`.
+- Remove a plugin through its client's plugin manager. For script and manual installs, move only the skill folders you installed outside the scanned directory. Keep local edits and other packages intact. Check the list in a fresh session.
 
 ### Optional: the working agreement
 
@@ -250,7 +296,11 @@ coding-orchestra/
 ├── locales/tr/              # Turkish skills, plugin manifest and working agreement
 ├── templates/AGENTS.md      # optional always-on working agreement
 ├── .claude-plugin/          # plugin and marketplace manifests
+├── .agents/plugins/         # Codex marketplace
+├── plugin.json              # portable plugin manifest
 ├── evals/                   # validator, context cost, selection test, audit benchmark
+├── docs/examples/          # sample release decision and screenshots
+├── installer/             # SHA-256
 ├── install.sh, install.ps1
 └── README.md, README.tr.md, CONTRIBUTING.md, CHANGELOG.md, LICENSE
 ```

@@ -3,6 +3,19 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.2.0] — 2026-12-16
+
+### Added
+- Stage a local Codex marketplace with separate English and Turkish packages, portable manifests, matching icons and a duplicate-install checker.
+- Validate 14 bilingual quality cases offline, simulate CLI results, and export a single case for Claude plugin eval. The opt-in runner prints a plan before any model use.
+- Compare description-based, name-and-path and explicit skill selection with separate development and holdout prompts. Keep historical scores separate.
+- Generate both language tables from one context report. Distinguish listing estimates, skill bodies and optional references.
+- Include a partial refund walkthrough, browser captures and a reproducible release packaging command.
+
+### Notes
+- New quality fixtures and CLI simulations are not measurements of model performance. The earlier audit discrepancy remains documented.
+- Local Codex plugin tests use temporary homes. Existing manual and installer paths remain available.
+
 ## [2.1.0] — 2026-12-16
 
 ### Added

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "coding-orchestra-tr",
+  "version": "2.2.0",
+  "description": "Next.js ve serverless web uygulamalarını geliştirmek, test etmek ve yayına hazırlamak için yedi Agent Skill.",
+  "author": {
+    "name": "Hamza Çiftçi",
+    "url": "https://github.com/hamzaciftci"
+  },
+  "homepage": "https://github.com/hamzaciftci/coding-orchestra",
+  "repository": "https://github.com/hamzaciftci/coding-orchestra",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Coding Orchestra (Türkçe)",
+        "shortDescription": "Yedi mühendislik becerisiyle web uygulamalarını incele ve yayına hazırla",
+        "developerName": "Hamza Çiftçi",
+        "category": "Developer Tools",
+        "logo": "./.claude-plugin/icon.png",
+        "brandColor": "#6E56CF",
+        "defaultPrompt": [
+          "Bu projenin yayına hazır olup olmadığını değerlendir ve bir plan öner."
+        ]
+      }
+    }
+  }
+}

@@ -81,6 +81,23 @@ Scripts must never read or print secret values, write outside a path the user ga
 2. Make the change in both languages and run the validator.
 3. Describe what behaviour the change is meant to produce and how you checked it.
 
+## Release checks
+
+Use a full clone with tags. The offline suite needs Bash, Git and Node. On Windows it also checks Windows PowerShell and PowerShell 7. Run the following from the repository root in Bash.
+
+```sh
+node evals/validate.mjs
+node evals/context-cost.mjs --check-readme
+node evals/quality/check.mjs
+node --test --test-concurrency=1 evals/tests/*.test.mjs
+```
+
+If a skill changes, refresh the marked tables in both READMEs from `node evals/context-cost.mjs --table --lang en` and `--lang tr`. Use the [evaluation guide](evals/README.md) to choose the appropriate tests. Never report mock results as model performance.
+
+For each release, generate the **previous trusted tag's** catalog entries with `node installer/hash-release.mjs vX.Y.Z`. Append the two language sections once to `installer/releases.sha256` in UTF-8 with LF endings. Check an upgrade from the previous release without force. Keep both portable manifests, both Claude manifests, marketplace versions, all skill versions and the changelog in sync.
+
+Run `node evals/validate.mjs --expect-version vX.Y.Z` for the intended release. After checking the reviewed commit, run `python3 .github/package-release.py HEAD ../orchestra-release` with Python 3.9+ and a new output directory. It builds from committed files, verifies the contents and writes two ZIPs and `SHA256SUMS`. Check the downloads again after publication. The script never creates tags or uploads files.
+
 ## Code of conduct
 
 Be respectful and constructive. Assume good intent.

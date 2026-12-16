@@ -4,7 +4,7 @@ description: Bir web projesinde canlıya hazırlık denetimini, önceliklendiril
 license: MIT
 compatibility: Tek başına veya altı uzman skill ile çalışır. İsteğe bağlı değişiklik ve kanıt raporu Git ve Node.js 18+ gerektirir.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   source: coding-orchestra
 ---
 
