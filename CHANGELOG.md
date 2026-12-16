@@ -95,3 +95,12 @@ reasoning and `evals/RESULTS.md` for measurements.
 - Cross-platform installers (`install.sh`, `install.ps1`) supporting global,
   project-scoped, and custom install targets.
 - English and Turkish READMEs, MIT license, and contribution guide.
+
+## Release links
+
+[Latest release and checksums](https://github.com/hamzaciftci/coding-orchestra/releases/latest) · [All releases](https://github.com/hamzaciftci/coding-orchestra/releases) · [Upgrade from v1](docs/usage.md#upgrading-from-v1)
+
+[2.1.0]: https://github.com/hamzaciftci/coding-orchestra/releases/tag/v2.1.0
+[2.0.1]: https://github.com/hamzaciftci/coding-orchestra/releases/tag/v2.0.1
+[2.0.0]: https://github.com/hamzaciftci/coding-orchestra/releases/tag/v2.0.0
+[1.1.0]: https://github.com/hamzaciftci/coding-orchestra/releases/tag/v1.1.0

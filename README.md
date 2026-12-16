@@ -1,102 +1,112 @@
 <p align="center">
-  <img src=".github/social-preview.png" alt="Coding Orchestra — Agent Skills for shipping production web apps" width="100%">
+  <img src="assets/banner.svg" width="100%" alt="Coding Orchestra — Six specialist skills and a delivery orchestrator for Claude Code and Codex. Security audits, test planning and release checks.">
 </p>
 
-# 🎻 Coding Orchestra
+<p align="center">
+  <strong>English</strong> · <a href="README.tr.md">Türkçe</a>
+  &nbsp; / &nbsp;
+  <a href="docs/usage.md">User guide</a> ·
+  <a href="docs/architecture.md">Technical guide</a> ·
+  <a href="https://github.com/hamzaciftci/coding-orchestra/releases/latest">Download latest release</a>
+</p>
 
-**Seven Agent Skills that help a coding agent take a Next.js / serverless web app to production. They work in [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex) and any other agent that reads the open [Agent Skills](https://agentskills.io) format.**
+<p align="center">
+  <a href="https://github.com/hamzaciftci/coding-orchestra/actions/workflows/validate.yml"><img src="https://github.com/hamzaciftci/coding-orchestra/actions/workflows/validate.yml/badge.svg?branch=main" alt="Validation on main"></a>
+  <a href="https://github.com/hamzaciftci/coding-orchestra/releases"><img src="https://img.shields.io/github/v/release/hamzaciftci/coding-orchestra?label=release&amp;color=6E56CF" alt="Latest published version"></a>
+  <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/format-Agent%20Skills-A74629" alt="Agent Skills"></a>
+  <a href="skills/deployment-readiness/scripts/"><img src="https://img.shields.io/badge/Node.js-18%2B-397649" alt="Node.js 18+ for helpers"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6E56CF" alt="MIT license"></a>
+</p>
 
-[![Release](https://img.shields.io/github/v/release/hamzaciftci/coding-orchestra?color=6E56CF)](https://github.com/hamzaciftci/coding-orchestra/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-7-6E56CF)](#the-skills)
-[![Languages](https://img.shields.io/badge/skills-EN%20%2B%20TR-blue)](#install)
-[![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-D97757)](https://agentskills.io)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+**Coding Orchestra** gives [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex) seven [Agent Skills](https://agentskills.io) for shipping Next.js and serverless apps. Ask for a release review and get a prioritized list of blockers, evidence from your repository and a plan you can approve before any code changes.
 
-> 🇹🇷 Türkçe için → [README.tr.md](README.tr.md) · Coming from v1 (11 skills)? → [Upgrading from v1](#upgrading-from-v1)
-
-**[Read a sample release decision](docs/examples/refunds.md)** · [Choose an install method](#install) · [Latest release](https://github.com/hamzaciftci/coding-orchestra/releases/latest)
-
-Start with a Git change. Trace affected clients, check the old contract and collect evidence for a release decision. When files change, previous findings need verification again. Each specialist also works independently.
-
----
+[Quick start](#quick-start) · [Skills](#the-skills) · [Usage](#usage) · [Refund example](#review-a-change-before-release) · [Architecture](#architecture) · [Tests and releases](#tests-and-releases) · [Results](#results)
 
 ## Quick start
 
-**Claude Code** (plugin):
+Read the [sample release decision](docs/examples/refunds.md) or see how to [install the local Codex plugin](docs/usage.md#codex-plugin).
+
+Choose one installation method. The [installation guide](docs/usage.md) covers project scope, offline copies, upgrades and [migration from v1](docs/usage.md#upgrading-from-v1).
+
+**Claude Code plugin** — run both commands inside Claude Code.
 
 ```
 /plugin marketplace add hamzaciftci/coding-orchestra
 /plugin install coding-orchestra@coding-orchestra
 ```
 
-**Claude Code or Codex** (installer script):
+**Codex** — clone the repository and preview the changes before installing.
 
 ```bash
 git clone https://github.com/hamzaciftci/coding-orchestra.git
 cd coding-orchestra
-./install.sh --agent all        # Windows: ./install.ps1 -Agent all
+./install.sh --agent codex --dry-run
+./install.sh --agent codex
 ```
 
-Try this in a project.
+On Windows, use PowerShell after cloning and entering the directory.
 
+```powershell
+./install.ps1 -Agent codex -DryRun
+./install.ps1 -Agent codex
 ```
-Review the last commit. Which user flows changed? Show me the affected clients
-and tests, and list what you could not verify. Leave the files unchanged.
-```
 
-Call `$production-delivery` in Codex or `/coding-orchestra:production-delivery` in the English Claude Code plugin to select it explicitly.
+Use `all` in place of `codex` to install for both agents. English is the default. For Turkish, use `--tr` or `-Tr`, or choose the `coding-orchestra-tr@coding-orchestra` plugin. Install one language per destination.
 
----
+**Try a first review** in the project you want to assess.
+
+> We're releasing checkout on Friday. Review the flow from the buy button to the order record. List release blockers with file and line references, note any checks you couldn't run, and wait for approval before editing.
+
+Compare the response with the [audit and roadmap template](skills/production-delivery/references/templates.md).
 
 ## The skills
 
-| Skill | Use it when | What it adds |
-|---|---|---|
-| `production-delivery` | You want a whole project audited, finished or made production-ready | An audit across six lenses (in parallel when the agent supports subagents), a prioritized roadmap, an approval gate, fixes in verified vertical slices and a final go / no-go report |
-| `security-audit` | You want vulnerabilities found or closed in an app you own | An inventory script for routes, Server Actions, cron, middleware coverage and row level security; Next.js, Supabase, Prisma and Stripe pitfalls; an 8-field finding format with confidence labels |
-| `deployment-readiness` | You are about to deploy, a production build fails, or a deployment needs verifying | An env-variable inventory script (names only, never values), Vercel / serverless / edge pitfalls, a release checklist with evidence, a smoke-check script |
-| `backend-engineering` | You add or change an endpoint, Server Action, webhook, cron job, auth or payment flow | A definition of done for server code and the places where serverless differs from a long-running server |
-| `database-api-design` | You change a schema, write a migration or change an API contract | Staged expand/contract recipes, lock-safe DDL, Prisma and Supabase traps, compatibility rules |
-| `frontend-engineering` | You build UI, or an interface needs to look and feel professional | A definition of done for UI, App Router notes, a polish review method |
-| `testing-qa` | You add tests, plan QA or verify a fix | A risk-first test plan, an authorization matrix, how to test webhooks, cron and Server Actions for real |
-
-Written for **Next.js (App Router) · React · TypeScript · Tailwind · Node serverless · PostgreSQL / Supabase / Prisma · Vercel · Stripe**. The method in each skill carries over to other stacks; the reference detail does not.
-
-`production-delivery` works on its own and goes deeper when the other six are installed. There is deliberately no skill for general coding or bug fixing: current models do that well without one, and a skill that claims every coding task costs context on all of them.
-
-Security work is defensive. The skills are for auditing and fixing systems you own or are authorized to assess, and they tell the agent not to write weaponized exploits or probe third-party hosts.
-
----
+| Skill | When to use it | What to expect |
+| --- | --- | --- |
+| [`production-delivery`](skills/production-delivery/SKILL.md) | Review a whole project | Six review areas, a ranked roadmap, approval before changes and a release verdict with rollback steps |
+| [`security-audit`](skills/security-audit/SKILL.md) | Review an authorized application | An entry point inventory and findings with evidence, impact and confidence |
+| [`backend-engineering`](skills/backend-engineering/SKILL.md) | Change a Server Action, webhook or job | Checks for permissions, retries and serverless execution limits |
+| [`database-api-design`](skills/database-api-design/SKILL.md) | Change a schema or API | A staged migration plan that accounts for older clients and database locks |
+| [`frontend-engineering`](skills/frontend-engineering/SKILL.md) | Build or refine an interface | A review of UI states, accessibility and App Router behavior |
+| [`testing-qa`](skills/testing-qa/SKILL.md) | Verify a critical flow | Risk-based tests and a matrix of who can perform each action |
+| [`deployment-readiness`](skills/deployment-readiness/SKILL.md) | Prepare or verify a release | An inventory of environment variable names, a release checklist and smoke checks |
 
 ## Usage
 
-[Claude Code](https://code.claude.com/docs/en/skills) uses descriptions for selection. [Codex CLI](https://learn.chatgpt.com/docs/build-skills) defaults to names and locations in the initial list starting with 0.176.0. Automatic selection depends on the client and its settings.
+Describe a task or choose a skill directly. For example, ask `database-api-design` how to rename `users.fullname` without breaking older clients.
 
+| Installation | Explicit invocation |
+| --- | --- |
+| Claude Code plugin | `/coding-orchestra:production-delivery` |
+| Claude Code installer or manual copy | `/production-delivery` |
+| Codex | `$production-delivery` or select it from `/skills` |
+
+### Try the included example
+
+From the repository root, run this offline check with Node.js 18 or later. The helper reads source and example files and reports names only.
+
+```bash
+node skills/deployment-readiness/scripts/env-inventory.mjs evals/fixtures/leaky-shop
 ```
-Audit this project end to end and give me a roadmap. Don't change code until I approve the scope.
-We deploy on Friday. What blocks the release?
-Rename users.fullname to display_name without downtime.
-Add tests for the checkout flow, starting with whatever is most likely to break.
-```
 
-Or call a skill by name:
+The [sample app](evals/fixtures/leaky-shop/) reads **eight variables**. One finding you can trace is `MAIL_FROM` in [the export route](evals/fixtures/leaky-shop/app/api/export/route.ts). It is missing from [`.env.example`](evals/fixtures/leaky-shop/.env.example).
 
-| Agent | Explicit call |
-|---|---|
-| Claude Code (installer or manual install) | `/security-audit` |
-| Claude Code (plugin) | `/coding-orchestra:security-audit` |
-| Codex | `$security-audit`, or pick it from `/skills` |
-
-The helper scripts also run on their own, with Node 18+ and no dependencies:
+The other helpers also run without npm dependencies. Replace the sample paths and URL with targets you own or have permission to check. The last command sends HTTP requests.
 
 ```bash
 node skills/security-audit/scripts/attack-surface.mjs path/to/project
 node skills/deployment-readiness/scripts/env-inventory.mjs path/to/project
-node skills/deployment-readiness/scripts/smoke.mjs https://staging.example.com / /login /api/health
+node skills/deployment-readiness/scripts/smoke.mjs http://127.0.0.1:3000 login api/health=200
 ```
 
 ### Review a change before release
+
+The [local refund demo](evals/fixtures/order-ui/) deliberately fails on the first attempt. The reason stays in the field. On retry, focus moves to the confirmation. These captures show the test form at 360 px.
+
+<p align="center">
+  <img src="docs/examples/refund-360-error.png" width="230" alt="The failed request preserves the reason and returns focus to the field">
+  <img src="docs/examples/refund-360-success.png" width="230" alt="Keyboard focus moves to the confirmation after retry">
+</p>
 
 Ask for a review of one branch or compare two commits locally. The [change review helper](skills/production-delivery/SKILL.md) maps likely clients, dependencies, tests and relevant specialists. It prints Markdown by default. Use `--json` for a handoff, then `--previous report.json` to flag changed evidence. Static matches need review, especially for generated routes and remote consumers.
 
@@ -116,37 +126,32 @@ The tests simulate duplicate, delayed and interrupted events locally. They never
 
 ---
 
-## Built to the Anthropic and OpenAI guidance
+## Architecture
 
-v2 follows the published guidance for Agent Skills from both vendors, so the same folder works unchanged in both agents:
+Each folder in [`skills/`](skills/) and its [Turkish mirror](locales/tr/skills/) is self-contained. [Claude Code](https://code.claude.com/docs/en/skills) and [Codex CLI](https://learn.chatgpt.com/docs/build-skills) can expose different skill metadata. Depending on the client and its settings, the agent selects a skill automatically or by name, reads `SKILL.md` and opens relevant references or runs a helper as needed. General coding and bug fixes can skip the skills entirely.
 
-| Guidance | How Coding Orchestra applies it |
-|---|---|
-| Use only the fields defined by the Agent Skills specification | Frontmatter is limited to `name`, `description`, `license`, `compatibility` and `metadata`. The non-standard `trigger:` field from v1 is gone. |
-| The description is written in the third person and says what the skill does **and when to use it** | Every description names its scope, then a "Use when…" clause. Out-of-scope requests (bug fixes, refactors, CI) are left for the agent to handle without a skill. |
-| Keep `SKILL.md` concise (well under 500 lines); move detail into files that load only when needed (progressive disclosure), one level deep | Each `SKILL.md` is under 60 lines. Stack-specific detail lives in `references/`, linked directly from `SKILL.md`. |
-| Explain the reasoning instead of stacking rigid rules, and leave the method to the model | Skills describe the outcome, the boundaries and the judgment calls, with reasons. No all-caps MUST lists. |
-| Use scripts for deterministic, repeatable work | Inventory and smoke-check scripts in `scripts/`, run by the agent and readable on their own. |
-| Codex reads optional display metadata from `agents/openai.yaml` | Each skill ships one with a display name, short description and default prompt. |
-| Put always-on project rules in `AGENTS.md` (Codex) or `CLAUDE.md` (Claude Code), not in a skill | A six-line [working agreement](templates/AGENTS.md) covers scope, approval points, secret handling and honest reporting. |
-| Evaluate skills instead of assuming they help | [`evals/`](evals/) holds a validator, a context-cost comparison, a selection test and a seeded-flaw audit benchmark. |
+`production-delivery` can work alone. With the other six installed, it coordinates specialist reviews in parallel when the agent supports subagents. It asks for scope approval before fixes and checks each change across the affected layers.
 
-Anatomy of one skill:
+The references cover **Next.js App Router, React, TypeScript, Tailwind CSS, Node.js, PostgreSQL, Supabase, Prisma, Vercel and Stripe**. Other agents that read Agent Skills can use the same folders. See the [architecture diagram and file layout](docs/architecture.md) and the optional [project agreement](templates/AGENTS.md).
 
-```
-skills/security-audit/
-├── SKILL.md              # ~50 lines: outcome, approach, boundaries, judgment calls
-├── references/           # loaded only when the task needs them
-│   ├── stack-pitfalls.md
-│   └── report-template.md
-├── scripts/
-│   └── attack-surface.mjs
-└── agents/openai.yaml    # display metadata for Codex
+## Tests and releases
+
+From a full clone with tags, run the [GitHub Actions](.github/workflows/validate.yml) checks and additional offline evaluations.
+
+```bash
+node evals/validate.mjs
+node evals/context-cost.mjs --check-readme
+node evals/quality/check.mjs
+node --test --test-concurrency=1 evals/tests/*.test.mjs
+node evals/context-cost.mjs --lang en
+node evals/context-cost.mjs --lang tr
 ```
 
----
+CI checks pull requests, pushes to `main` and `v*` tags on Linux, Windows and macOS. Linux also builds both plugin archives and verifies their checksums. A tag also checks that the version matches the manifests. [Releases](https://github.com/hamzaciftci/coding-orchestra/releases/latest) provide language archives and `SHA256SUMS`. Use the full source for the installers.
 
-## Measurements
+For an application release, ask `deployment-readiness` to review build evidence, deployment checks and rollback steps. Get explicit approval before deploying.
+
+## Results
 
 ### Current context estimates
 
@@ -169,150 +174,12 @@ Use `node evals/quality/check.mjs` for the offline checks on 14 tasks and 28 bil
 
 ### Historical results
 
-In the [October 5, 2026 runs](evals/RESULTS.md), v2.0.0 chose correctly for 31-32 of 32 in-scope requests in four batched selection trials. All four left 14 out-of-scope requests alone. The estimated name and description listing grew by 23% in English and 59% in Turkish compared with v1.
+The [October 2026 evaluation](evals/RESULTS.md) compared v2.0.0 with v1.1.0. The selection test chose the right skill for **31–32 of 32** relevant requests and loaded none for **14 of 14** unrelated requests. Individual skill bodies shrank by 57–86%, while the English listing grew by 23%. Opening all references can offset the savings.
 
-Haiku averaged 25.7/30 in three v2.0.0 audit runs. Sonnet ran against the first v2 draft. The samples were small and used one fixture. These figures cannot establish performance for this version or a different client. [See the current evaluation tools](evals/README.md).
+Sonnet found all 30 seeded flaws without a skill, with v1 and with the first v2 draft. Haiku averaged 25.7 with the shipped v2, 21.5 with v1 and 19.5 without a skill. Audit token use was similar to v1. The author built the fixture, samples were small, and the tests did not cover Codex. The [evaluation notes](evals/README.md) document a count discrepancy in an early draft run.
 
----
+## Project resources
 
-## Install
+[Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE) © 2026 Hamza Çiftçi
 
-English is the default. Each route has a Turkish variant.
-
-| Goal | Method |
-|---|---|
-| Preview the result | [Local example](docs/examples/refunds.md), no installation |
-| Claude Code | Plugin commands below |
-| Codex plugin | [Local marketplace](evals/plugins/README.md) for one language |
-| Codex or both clients | Installer, with `--project` for the current project |
-| Just one skill | Installer with `--skill testing-qa` or a manual copy from a ZIP |
-
-### Claude Code plugin
-
-```
-/plugin marketplace add hamzaciftci/coding-orchestra
-/plugin install coding-orchestra@coding-orchestra       # English
-/plugin install coding-orchestra-tr@coding-orchestra    # Turkish
-```
-
-Claude Code asks for an install scope (user, project or local). Plugin skills are namespaced: `/coding-orchestra:security-audit`, `/coding-orchestra-tr:security-audit`.
-
-### Codex plugin
-
-Use one installation method per environment. From the repository root, create a new local marketplace directory and keep it available to Codex.
-
-```bash
-node evals/plugins/stage.mjs ../coding-orchestra-market
-codex plugin marketplace add ../coding-orchestra-market
-codex plugin add coding-orchestra@coding-orchestra
-codex plugin list --json | node evals/plugins/check.mjs
-```
-
-The last command checks enabled plugins. Append the path of an existing direct skill installation to include it in the check. [See the local marketplace guide](evals/plugins/README.md) for details.
-
-### Installer script (Claude Code, Codex or both)
-
-```bash
-./install.sh                     # Claude Code, English -> ~/.claude/skills
-./install.sh --agent codex       # Codex                -> ~/.agents/skills
-./install.sh --agent all --tr    # both, Turkish
-```
-
-Windows PowerShell: `./install.ps1`, `./install.ps1 -Agent codex`, `./install.ps1 -Agent all -Tr`.
-
-| Flag (sh / ps1) | Effect |
-|---|---|
-| `--agent claude\|codex\|all` / `-Agent` | Which agent's skills directory to install into (default `claude`) |
-| `--lang en\|tr`, `--en`, `--tr` / `-Lang`, `-En`, `-Tr` | Language (default `en`) |
-| `--project` / `-Project` | Install into the current project (`.claude/skills`, `.agents/skills`) so teammates get the skills from the repo |
-| `--dir PATH` / `-Dir PATH` | Install into the project at `PATH` |
-| `--skill NAME` / `-Skill a,b` | Install only the named skills |
-| `--prune-legacy` / `-PruneLegacy` | Remove v1 skills that no longer exist |
-| `--force` / `-Force` | Replace a same-named skill that did not come from Coding Orchestra |
-| `--dry-run` / `-DryRun` | Show what would happen without changing anything |
-
-Start with `--dry-run` on the same scope and agent you plan to update. The installer verifies each copy before switching it into place. It recognizes the current language variants and published versions by content. Keep the `installer/` directory next to the scripts.
-
-- Local edits and unrelated skills are skipped (exit 2). Other skills may still install. Use `--skill NAME --force` only after reviewing that conflict. The installer reports the retained backup path.
-- Legacy cleanup only removes recognized, unmodified copies. Conflicting target or language flags and filesystem roots are rejected. Exit 1 indicates an error. Recovery is per skill.
-
-### Manual
-
-Copy any skill folder into the directory your agent scans. Each folder is self-contained.
-
-```bash
-cp -r skills/security-audit ~/.claude/skills/     # Claude Code
-cp -r skills/security-audit ~/.agents/skills/     # Codex
-```
-
-Turkish skills are in `locales/tr/skills/`. Both languages use the same skill names, so install one language per location.
-
-### Update or remove
-
-- Download the language ZIP and `SHA256SUMS` from [GitHub Releases](https://github.com/hamzaciftci/coding-orchestra/releases/latest). Compare its digest with the matching filename using `Get-FileHash -Algorithm SHA256 <file>` in PowerShell or `shasum -a 256 <file>` on macOS or Linux. Use the complete source for the installers.
-- For Git updates, run `git pull --ff-only` from a clean checkout. Repeat the original agent, language and scope options, first with `--dry-run` or `-DryRun`.
-- Remove a plugin through its client's plugin manager. For script and manual installs, move only the skill folders you installed outside the scanned directory. Keep local edits and other packages intact. Check the list in a fresh session.
-
-### Optional: the working agreement
-
-Skills load on demand. For the few rules you want in every session, copy the section in [`templates/AGENTS.md`](templates/AGENTS.md) into your project's `AGENTS.md` (Codex and others) or `CLAUDE.md` (Claude Code). Turkish: [`locales/tr/templates/AGENTS.md`](locales/tr/templates/AGENTS.md).
-
-Claude Code and Codex both pick up newly installed skills on their own. If a skill does not show up, run `/reload-plugins` after a plugin install in Claude Code, or start a new session.
-
----
-
-## Upgrading from v1
-
-v1 was eleven long rulebooks written for models that needed step-by-step management. v2 keeps what still changes behaviour and drops the rest.
-
-| v1 skill | v2 |
-|---|---|
-| `production-delivery` | `production-delivery` (rewritten) |
-| `fullstack-delivery` | merged into `production-delivery` |
-| `ui-ux-polish` | merged into `frontend-engineering` (polish review) |
-| `security-audit`, `backend-engineering`, `database-api-design`, `deployment-readiness`, `frontend-engineering`, `testing-qa` | same names, rewritten |
-| `general-coding` | retired; replaced by the [working agreement](templates/AGENTS.md) |
-| `bug-fix-refactor` | retired; current models do this without a skill |
-
-Other breaking changes:
-
-- English moved to `skills/` and is now the installer default. Turkish moved to `locales/tr/skills/`; pass `--tr` to install it.
-- The `trigger:` frontmatter field was removed.
-
-To upgrade an existing install and remove the retired skills:
-
-```bash
-git pull
-./install.sh --prune-legacy          # add --tr to keep Turkish; Windows: ./install.ps1 -PruneLegacy
-```
-
----
-
-## Repository layout
-
-```
-coding-orchestra/
-├── skills/                  # English skills (also the Claude Code plugin's skills)
-├── locales/tr/              # Turkish skills, plugin manifest and working agreement
-├── templates/AGENTS.md      # optional always-on working agreement
-├── .claude-plugin/          # plugin and marketplace manifests
-├── .agents/plugins/         # Codex marketplace
-├── plugin.json              # portable plugin manifest
-├── evals/                   # validator, context cost, selection test, audit benchmark
-├── docs/examples/          # sample release decision and screenshots
-├── installer/             # SHA-256
-├── install.sh, install.ps1
-└── README.md, README.tr.md, CONTRIBUTING.md, CHANGELOG.md, LICENSE
-```
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). In short: add knowledge the model does not already have, keep `SKILL.md` lean, change English and Turkish together, and run `node evals/validate.mjs` before every commit.
-
-## License
-
-[MIT](LICENSE) © Hamza Çiftçi.
-
----
-
-<sub>Not affiliated with Anthropic or OpenAI. "Claude" and "Claude Code" are trademarks of Anthropic; "Codex" is a trademark of OpenAI.</sub>
+<sub>Coding Orchestra is independent of Anthropic and OpenAI. Claude and Claude Code are trademarks of Anthropic. Codex is a trademark of OpenAI.</sub>

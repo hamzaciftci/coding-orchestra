@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title description">
+  <title id="title">Coding Orchestra</title>
+  <desc id="description">Agent Skills for Claude Code and Codex. Six specialist skills and one delivery orchestrator cover tasks including security audits, test planning and release checks.</desc>
+  <defs>
+    <radialGradient id="stage" cx="83%" cy="50%" r="67%">
+      <stop stop-color="#332043"/>
+      <stop offset=".47" stop-color="#201930"/>
+      <stop offset="1" stop-color="#15121e"/>
+    </radialGradient>
+    <linearGradient id="strings" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#ad92ff" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#ad92ff"/>
+      <stop offset="1" stop-color="#ffac85"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="1" x2=".7" y2=".1">
+      <stop stop-color="#9773ef"/>
+      <stop offset=".47" stop-color="#e194b9"/>
+      <stop offset="1" stop-color="#ffbd8b"/>
+    </linearGradient>
+    <path id="staff" d="M680 165C805 165 840 76 966 131S1150 177 1230 105"/>
+    <path id="f" d="M19 46C28 45 16 78 25 77M18 61H26" fill="none" stroke="#281c34" stroke-width="3.2" stroke-linecap="round"/>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#stage)"/>
+  <g font-family="Mona Sans, Segoe UI, Helvetica, Arial, sans-serif">
+    <path d="M59 53v10m8-18v26m8-22v18m8-26v34m8-26v18m8-22v26m8-18v10" stroke="#b89fff" stroke-width="4" stroke-linecap="round"/>
+    <text x="126" y="65" font-size="20" font-weight="600" fill="#c8b6ff" letter-spacing="1.6">AGENT SKILLS FOR CLAUDE CODE + CODEX</text>
+    <text x="52" y="151" font-size="80" font-weight="700" letter-spacing="-2.8" fill="#fffcf5">Coding Orchestra</text>
+    <text x="56" y="201" font-size="29" fill="#dfd9ea">Six specialist skills and one delivery orchestrator.</text>
+    <g fill="none" stroke="#ffb48e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M68 242l10 4v7q0 7-10 12-10-5-10-12v-7zM64 253l3 3 5-6"/>
+      <path d="M301 243h-10m2 0v7l-7 11q-1 3 2 3h16q3 0 2-3l-7-11v-7m-9 13h12"/>
+      <path d="M504 247l10-5 10 5v12l-10 6-10-6zM504 247l10 6 10-6m-10 6v12m-5-20 10 5"/>
+    </g>
+    <g font-size="22" font-weight="600" fill="#f4effb">
+      <text x="90" y="261">Security audits</text>
+      <text x="318" y="261">Test planning</text>
+      <text x="536" y="261">Release checks</text>
+    </g>
+  </g>
+
+  <!-- Five staff lines behind a violin that forms the slash in a closing tag. -->
+  <g fill="none" stroke="url(#strings)" stroke-width="1.5" opacity=".38">
+    <use href="#staff" y="-22"/>
+    <use href="#staff" y="-7"/>
+    <use href="#staff" y="8"/>
+    <use href="#staff" y="23"/>
+    <use href="#staff" y="38"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="13">
+    <path d="M851 115l-49 45 49 45" stroke="#bda3ff"/>
+    <path d="M1089 115l49 45-49 45" stroke="#ffb58f"/>
+  </g>
+  <g transform="translate(970 160) rotate(31)">
+    <path d="M-7-116H7L10 7H-10Z" fill="#ffc89c"/>
+    <path d="M0-2C-27-2-42 13-36 33C-22 31-18 66-42 67C-61 99-38 133 0 133S61 99 42 67C18 66 22 31 36 33C42 13 27-2 0-2Z" fill="url(#wood)" stroke="#ffd7bc" stroke-width="2"/>
+    <use href="#f"/>
+    <use href="#f" transform="scale(-1 1)"/>
+    <path d="M-5-115H5L10 49H-10ZM-10 83H10L4 133H-4Z" fill="#241931"/>
+    <path d="M-11 64H11" stroke="#fff0d3" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-3-115L-6 90M-1-115L-2 90M1-115L2 90M3-115L6 90" stroke="#fff1dc" stroke-width="1"/>
+    <path d="M-14-135H6m-12 8h20m-20 7h-8m20 6h8" stroke="#ffbf94" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-7-145H7v32H-7Z" fill="#ffbf94"/>
+    <circle cy="-144" r="10" fill="#ffcfaa"/>
+    <path d="M-3-141v24m6-24v24" stroke="#392039" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>
